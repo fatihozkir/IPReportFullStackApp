@@ -1,13 +1,13 @@
 ﻿using IPReport.Core.Entities;
 using IPReport.Core.Entities.IPForensicsReports;
 using Microsoft.EntityFrameworkCore;
-using SharedKernel.Core.Extensions.Persistences;
+using SharedKernel.EntityFramework.Extensions.Persistences;
 
 namespace IPReport.EntityFramework.EntityFramework
 {
-    public sealed class AppDbContext : DbContext
+    public sealed class IpReportAppDbContext : DbContext
     {
-        public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
+        public IpReportAppDbContext(DbContextOptions<IpReportAppDbContext> options) : base(options)
         {
 
         }
@@ -18,7 +18,7 @@ namespace IPReport.EntityFramework.EntityFramework
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
-            modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
+            modelBuilder.ApplyConfigurationsFromAssembly(typeof(IpReportAppDbContext).Assembly);
             
             
             modelBuilder.ValidatePrimaryKeyTypes();

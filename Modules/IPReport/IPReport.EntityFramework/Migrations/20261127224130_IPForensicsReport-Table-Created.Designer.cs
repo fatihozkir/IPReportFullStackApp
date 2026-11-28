@@ -10,7 +10,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace IPReport.EntityFramework.Migrations
 {
-    [DbContext(typeof(AppDbContext))]
+    [DbContext(typeof(IpReportAppDbContext))]
     [Migration("20261127224130_IPForensicsReport-Table-Created")]
     partial class IPForensicsReportTableCreated
     {

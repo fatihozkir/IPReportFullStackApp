@@ -1,4 +1,5 @@
-using IPReport.EntityFramework.Extensions;
+
+using IPReport.Web.Core.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -6,8 +7,9 @@ var builder = WebApplication.CreateBuilder(args);
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' was not found.");
 
+builder.Services.AddIPReportModuleDependencies(connectionString);
+
 builder.Services.AddControllers();
-builder.Services.AddIPReportDbConfig(connectionString);
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
