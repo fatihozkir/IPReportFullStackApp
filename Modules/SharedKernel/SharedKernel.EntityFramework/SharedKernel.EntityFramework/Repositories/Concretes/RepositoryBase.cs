@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using SharedKernel.Core.Base;
-using SharedKernel.Core.Repositories.Abstract;
+using SharedKernel.Core.Repositories.Abstracts;
 
 namespace SharedKernel.EntityFramework.Repositories.Concretes
 {

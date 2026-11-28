@@ -1,6 +1,6 @@
 ﻿using SharedKernel.Core.Base;
 
-namespace SharedKernel.Core.Repositories.Abstract
+namespace SharedKernel.Core.Repositories.Abstracts
 {
     public interface IRepositoryBase<TEntity, TKey> where TEntity : EntityBase<TKey> where TKey : notnull
     {

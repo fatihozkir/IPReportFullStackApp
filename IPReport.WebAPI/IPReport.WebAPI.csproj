@@ -19,7 +19,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Modules\IPReport\IPReport.EntityFramework\IPReport.EntityFramework.csproj" />
+    <ProjectReference Include="..\Modules\IPReport\IPReport.Web.Core\IPReport.Web.Core.csproj" />
   </ItemGroup>
 
 </Project>

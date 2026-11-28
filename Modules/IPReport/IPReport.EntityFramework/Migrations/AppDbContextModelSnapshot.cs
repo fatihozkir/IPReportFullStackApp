@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace IPReport.EntityFramework.Migrations
 {
-    [DbContext(typeof(AppDbContext))]
+    [DbContext(typeof(IpReportAppDbContext))]
     partial class AppDbContextModelSnapshot : ModelSnapshot
     {
         protected override void BuildModel(ModelBuilder modelBuilder)

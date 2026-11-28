@@ -1,4 +1,4 @@
-﻿namespace SharedKernel.Application.Managers.Abstract
+﻿namespace SharedKernel.Application.Managers.Abstracts
 {
     public interface IManagerBase<TEntity, TKey> where TEntity : class where TKey : notnull
     {

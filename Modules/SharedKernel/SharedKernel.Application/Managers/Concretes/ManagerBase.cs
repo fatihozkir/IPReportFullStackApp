@@ -1,6 +1,6 @@
-﻿using SharedKernel.Core.Base;
-using SharedKernel.Core.Repositories.Abstract;
-using SharedKernel.Application.Managers.Abstract;
+﻿using SharedKernel.Application.Managers.Abstracts;
+using SharedKernel.Core.Base;
+using SharedKernel.Core.Repositories.Abstracts;
 
 namespace SharedKernel.Application.Managers.Concretes
 {
