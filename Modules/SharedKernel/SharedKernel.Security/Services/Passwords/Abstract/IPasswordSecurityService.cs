@@ -1,6 +1,4 @@
-﻿using Microsoft.AspNetCore.Identity;
-
-namespace SharedKernel.Security.Services.Passwords.Abstract
+﻿namespace SharedKernel.Security.Services.Passwords.Abstract
 {
     public interface IPasswordSecurityService<TUser> where TUser : class
     {
