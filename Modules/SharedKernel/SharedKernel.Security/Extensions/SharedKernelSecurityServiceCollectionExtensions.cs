@@ -1,4 +1,6 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using SharedKernel.Security.Services.Data.Abstract;
 using SharedKernel.Security.Services.Data.Concretes;
 using SharedKernel.Security.Services.Passwords.Abstract;
@@ -18,8 +20,10 @@ namespace SharedKernel.Security.Extensions
 
             private IServiceCollection AddSharedKernelSecurityServicDependencies()
             {
-                services.AddTransient<IDataSecurityService, DataSecurityService>();
-                services.AddTransient<IPasswordSecurityService, PasswordSecurityService>();
+                services.TryAddTransient<IDataSecurityService, DataSecurityService>();
+
+                services.TryAddTransient(typeof(IPasswordHasher<>), typeof(PasswordHasher<>));
+                services.TryAddTransient(typeof(IPasswordSecurityService<>), typeof(PasswordSecurityService<>));
                 return services;
             }
         }
