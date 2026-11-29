@@ -18,7 +18,7 @@ namespace IPReport.Web.Core.Extensions
             public IServiceCollection AddIPReportModuleDependencies(IConfiguration configuration, string connectionString)
             {
                 services.AddIPReportDbConfig(connectionString);
-                services.AddRepositoryDependencies();
+                services.AddIPReportRepositoryDependencies();
                 
                 services.AddIPReportServiceDependencies();
                 services.AddIPReportExternalServiceConfigurations(configuration);

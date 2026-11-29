@@ -22,7 +22,7 @@ public static class IpReportAppDbContextExtension
             return services;
         }
 
-        public IServiceCollection AddRepositoryDependencies()
+        public IServiceCollection AddIPReportRepositoryDependencies()
         {
             services.AddScoped(typeof(IRepositoryBase<IPForensicsReport, long>), typeof(IPForensicsReportRepository));
             services.AddScoped(typeof(IRepositoryBase<AppUser, long>), typeof(AppUserRepository));

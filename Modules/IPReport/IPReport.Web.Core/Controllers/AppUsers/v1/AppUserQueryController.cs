@@ -2,7 +2,6 @@
 using IPReport.Application.Shared.Abstracts.ExternalServices.AbuseAPIDB;
 using IPReport.Application.Shared.Abstracts.ExternalServices.IPAPI;
 using IPReport.Application.Shared.Abstracts.Queries;
-using IPReport.ExternalServices.Exceptions;
 using Microsoft.AspNetCore.Mvc;
 
 namespace IPReport.Web.Core.Controllers.AppUsers.v1

@@ -1,6 +1,7 @@
 ﻿using Asp.Versioning;
 using Microsoft.Extensions.DependencyInjection;
 using Scalar.AspNetCore;
+using SharedKernel.Security.Extensions;
 
 namespace SharedKernel.Web.Core.Extensions
 {
@@ -8,7 +9,13 @@ namespace SharedKernel.Web.Core.Extensions
     {
         extension(IServiceCollection services)
         {
-            public IServiceCollection AddSharedKernelApiVersioning()
+            public IServiceCollection AddSharedKernelWebCoreConfigurations()
+            {
+                services.AddSharedKernelApiVersioning();
+                services.AddSharedKernelSecurityConfigurations();
+                return services;
+            }
+            private IServiceCollection AddSharedKernelApiVersioning()
             {
                 services.AddApiVersioning(cfg =>
                 {
