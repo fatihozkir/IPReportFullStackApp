@@ -5,6 +5,8 @@ using IPReport.Application.Shared.Abstracts.Commands;
 using IPReport.Application.Shared.Abstracts.Managers;
 using IPReport.Application.Shared.Abstracts.Queries;
 using IPReport.EntityFramework.Extensions;
+using IPReport.ExternalServices.Extensions;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace IPReport.Web.Core.Extensions
@@ -13,11 +15,14 @@ namespace IPReport.Web.Core.Extensions
     {
         extension(IServiceCollection services)
         {
-            public IServiceCollection AddIPReportModuleDependencies(string connectionString)
+            public IServiceCollection AddIPReportModuleDependencies(IConfiguration configuration, string connectionString)
             {
                 services.AddIPReportDbConfig(connectionString);
                 services.AddRepositoryDependencies();
+                
                 services.AddIPReportServiceDependencies();
+                services.AddIPReportExternalServiceConfigurations(configuration);
+
                 services.AddIPReportControllers();
 
                 return services;
@@ -37,16 +42,11 @@ namespace IPReport.Web.Core.Extensions
                 return services;
             }
 
-            private IServiceCollection AddQueryServices()
+            private IServiceCollection AddIPReportServiceDependencies()
             {
-                services.AddScoped<IAppUserQueryAppService, AppUserQueryAppService>();
-
-                return services;
-            }
-
-            private IServiceCollection AddCommandServices()
-            {
-                services.AddScoped<IAppUserCommandAppService, AppUserCommandAppService>();
+                services.AddManagers();
+                services.AddQueryServices();
+                services.AddCommandServices();
                 return services;
             }
 
@@ -56,13 +56,19 @@ namespace IPReport.Web.Core.Extensions
                 return services;
             }
 
-            private IServiceCollection AddIPReportServiceDependencies()
+            private IServiceCollection AddQueryServices()
             {
-                services.AddManagers();
-                services.AddCommandServices();
-                services.AddQueryServices();
+                services.AddScoped<IAppUserQueryAppService, AppUserQueryAppService>();
                 return services;
             }
+
+            private IServiceCollection AddCommandServices()
+            {
+                services.AddScoped<IAppUserCommandAppService, AppUserCommandAppService>();
+                return services;
+            }
+
+           
 
 
         }

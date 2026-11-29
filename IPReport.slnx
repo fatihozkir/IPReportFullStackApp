@@ -13,6 +13,7 @@
     <Project Path="Modules/IPReport/IPReport.Application/IPReport.Application.csproj" Id="b90e7bd9-875f-4175-97ce-87ce2ad5e864" />
     <Project Path="Modules/IPReport/IPReport.Core/IPReport.Core.csproj" Id="b53102c1-1294-47ee-8f23-8dc28e70377d" />
     <Project Path="Modules/IPReport/IPReport.EntityFramework/IPReport.EntityFramework.csproj" />
+    <Project Path="Modules/IPReport/IPReport.ExternalServices/IPReport.ExternalServices.csproj" Id="522ded9f-5c75-494f-a4dc-8f1d3c703645" />
     <Project Path="Modules/IPReport/IPReport.Web.Core/IPReport.Web.Core.csproj" Id="99bedd1b-ed3d-4e9d-9153-d36e934e49c9" />
   </Folder>
   <Folder Name="/modules/SharedKernel/">
