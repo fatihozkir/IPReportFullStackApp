@@ -11,8 +11,4 @@
     <ProjectReference Include="..\IPReport.Core\IPReport.Core.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Validations\" />
-  </ItemGroup>
-
 </Project>

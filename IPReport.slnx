@@ -19,5 +19,6 @@
     <Project Path="Modules/SharedKernel/SharedKernel.Application/SharedKernel.Application.csproj" Id="20e14a98-22a9-4e13-ac02-20fc60e17418" />
     <Project Path="Modules/SharedKernel/SharedKernel.Core/SharedKernel.Core.csproj" Id="0ee61972-8c0b-40c1-8dd8-4f3a839d1813" />
     <Project Path="Modules/SharedKernel/SharedKernel.EntityFramework/SharedKernel.EntityFramework/SharedKernel.EntityFramework.csproj" Id="c797e836-df71-49a0-9390-2b905469fb9f" />
+    <Project Path="Modules/SharedKernel/SharedKernel.Web.Core/SharedKernel.Web.Core.csproj" Id="3fc5d033-f21a-47da-b2c1-0d37004b0677" />
   </Folder>
 </Solution>

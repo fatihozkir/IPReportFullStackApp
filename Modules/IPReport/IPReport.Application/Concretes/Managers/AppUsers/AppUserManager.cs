@@ -1,4 +1,4 @@
-﻿using IPReport.Application.Shared.Abstracts.Managers.AppUsers;
+﻿using IPReport.Application.Shared.Abstracts.Managers;
 using IPReport.Core.Entities;
 using Microsoft.EntityFrameworkCore;
 using SharedKernel.Application.Managers.Concretes;
@@ -6,7 +6,7 @@ using SharedKernel.Core.Repositories.Abstracts;
 
 namespace IPReport.Application.Concretes.Managers
 {
-    public class AppUserManager : ManagerBase<AppUser, long>, IAppUserManager
+    public partial class AppUserManager : ManagerBase<AppUser, long>, IAppUserManager
     {
         public AppUserManager(IRepositoryBase<AppUser, long> repositoryBase) : base(repositoryBase)
         {

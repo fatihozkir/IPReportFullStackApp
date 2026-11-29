@@ -1,8 +1,8 @@
 ﻿using IPReport.Application.Shared.DTOs.AppUsers.Outputs;
 
-namespace IPReport.Application.Shared.Abstracts.Queries.AppUsers
+namespace IPReport.Application.Shared.Abstracts.Queries
 {
-    public interface IAppUserQueryAppService
+    public partial interface IAppUserQueryAppService
     {
         Task<OutputAppUserDto?> GetByCredentialsAsync(string email, string password, CancellationToken cancellationToken);
 

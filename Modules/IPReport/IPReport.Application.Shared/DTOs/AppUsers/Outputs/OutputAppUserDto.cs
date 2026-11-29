@@ -1,6 +1,6 @@
 ﻿namespace IPReport.Application.Shared.DTOs.AppUsers.Outputs
 {
-    public record OutputAppUserDto(long Id, string FirstName, string LastName, string Email)
+    public partial record OutputAppUserDto(long Id, string FirstName, string LastName, string Email)
     {
 
     }

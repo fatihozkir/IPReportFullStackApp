@@ -1,11 +1,11 @@
-﻿using IPReport.Application.Shared.Abstracts.Managers.AppUsers;
-using IPReport.Application.Shared.Abstracts.Queries.AppUsers;
+﻿using IPReport.Application.Shared.Abstracts.Managers;
+using IPReport.Application.Shared.Abstracts.Queries;
 using IPReport.Application.Shared.DTOs.AppUsers.Outputs;
 using SharedKernel.Application.Utils.Validations;
 
 namespace IPReport.Application.Concretes.Services.Queries
 {
-    public class AppUserQueryAppService : IAppUserQueryAppService
+    public partial class AppUserQueryAppService : IAppUserQueryAppService
     {
         private readonly IAppUserManager _appUserManager;
 

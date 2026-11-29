@@ -1,0 +1,34 @@
+﻿using Microsoft.AspNetCore.Builder;
+using Microsoft.Extensions.Hosting;
+using Scalar.AspNetCore;
+
+namespace SharedKernel.Web.Core.Extensions
+{
+    public static class SharedKernelWebAppConfigurationExtension
+    {
+        extension(WebApplication app)
+        {
+            public WebApplication SharedKernelConfigureWebAPI()
+            {
+                if (app.Environment.IsDevelopment())
+                {
+                    app.MapOpenApi().WithDocumentPerVersion();
+                    app.MapScalarApiReference(opt =>
+                    {
+                        var descriptions = app.DescribeApiVersions();
+                        var count = descriptions.Count;
+
+                        for (int i = 0; i < count; i++)
+                        {
+                            var description = descriptions[i];
+                            var groupName = description.GroupName;
+                            opt.AddDocument(documentName: groupName, title: groupName, isDefault: i == count - 1);
+                        }
+                    });
+                }
+
+                return app;
+            }
+        }
+    }
+}

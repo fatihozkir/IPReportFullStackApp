@@ -8,7 +8,7 @@ namespace IPReport.Core.Entities
     ///  Database entity for IPR$AppUsers table entries
     /// </summary>
     [Table("IPR$AppUsers")]
-    public class AppUser : EntityBase<long>
+    public partial class AppUser : EntityBase<long>
     {
         /// <summary>
         /// Stores the first name of the user
