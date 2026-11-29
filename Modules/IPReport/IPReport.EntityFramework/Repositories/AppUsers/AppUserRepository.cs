@@ -4,7 +4,7 @@ using SharedKernel.EntityFramework.Repositories.Concretes;
 
 namespace IPReport.EntityFramework.Repositories.AppUsers
 {
-    public class AppUserRepository : RepositoryBase<AppUser, long, IpReportAppDbContext>
+    public partial class AppUserRepository : RepositoryBase<AppUser, long, IpReportAppDbContext>
     {
         public AppUserRepository(IpReportAppDbContext dbContext) : base(dbContext)
         {

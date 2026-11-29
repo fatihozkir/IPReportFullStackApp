@@ -6,16 +6,14 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+	<ItemGroup>
+		<FrameworkReference Include="Microsoft.AspNetCore.App" />
+	</ItemGroup>
+	
   <ItemGroup>
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.12" />
-  </ItemGroup>
-
-  <ItemGroup>
+    <ProjectReference Include="..\IPReport.Application.Shared\IPReport.Application.Shared.csproj" />
+    <ProjectReference Include="..\IPReport.Application\IPReport.Application.csproj" />
     <ProjectReference Include="..\IPReport.EntityFramework\IPReport.EntityFramework.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="Controllers\AppUsers\" />
   </ItemGroup>
 
 </Project>

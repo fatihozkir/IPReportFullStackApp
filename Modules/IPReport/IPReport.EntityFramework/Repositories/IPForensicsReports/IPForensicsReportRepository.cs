@@ -4,7 +4,7 @@ using SharedKernel.EntityFramework.Repositories.Concretes;
 
 namespace IPReport.EntityFramework.Repositories.IpReports
 {
-    public class IPForensicsReportRepository : RepositoryBase<IPForensicsReport, long, IpReportAppDbContext>
+    public partial class IPForensicsReportRepository : RepositoryBase<IPForensicsReport, long, IpReportAppDbContext>
     {
         public IPForensicsReportRepository(IpReportAppDbContext dbContext) : base(dbContext)
         {

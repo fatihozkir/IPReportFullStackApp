@@ -1,10 +1,10 @@
 ﻿using IPReport.Application.Shared.DTOs.AppUsers.Inputs;
 using IPReport.Application.Shared.DTOs.AppUsers.Outputs;
 
-namespace IPReport.Application.Shared.Abstracts.Commands.AppUsers
+namespace IPReport.Application.Shared.Abstracts.Commands
 {
-    public interface IAppUserCommandAppService
+    public partial interface IAppUserCommandAppService
     {
-        Task<OutputAppUserDto> Register(SaveAppUserDto saveAppUserDto,CancellationToken cancellationToken);
+        Task<OutputAppUserDto> Register(SaveAppUserDto saveAppUserDto, CancellationToken cancellationToken);
     }
 }

@@ -1,11 +1,11 @@
-﻿using IPReport.Application.Shared.Abstracts.Commands.AppUsers;
-using IPReport.Application.Shared.Abstracts.Managers.AppUsers;
+﻿using IPReport.Application.Shared.Abstracts.Commands;
+using IPReport.Application.Shared.Abstracts.Managers;
 using IPReport.Application.Shared.DTOs.AppUsers.Inputs;
 using IPReport.Application.Shared.DTOs.AppUsers.Outputs;
 
 namespace IPReport.Application.Concretes.Services.Commands
 {
-    public class AppUserCommandAppService : IAppUserCommandAppService
+    public partial class AppUserCommandAppService : IAppUserCommandAppService
     {
         private readonly IAppUserManager _appUserManager;
 
