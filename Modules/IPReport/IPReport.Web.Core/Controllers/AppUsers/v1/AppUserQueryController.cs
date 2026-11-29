@@ -1,10 +1,12 @@
-﻿using IPReport.Application.Shared.Abstracts.Queries;
+﻿using Asp.Versioning;
+using IPReport.Application.Shared.Abstracts.Queries;
 using Microsoft.AspNetCore.Mvc;
 
 namespace IPReport.Web.Core.Controllers.AppUsers.v1
 {
     [ApiController]
-    [Route("api/v1/[controller]/[action]")]
+    [ApiVersion(1.0)]
+    [Route("api/v{version:apiVersion}/[controller]/[action]")]
     public class AppUserQueryController : ControllerBase
     {
         private readonly IAppUserQueryAppService _appUserQueryAppService;
