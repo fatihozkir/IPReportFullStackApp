@@ -18,12 +18,6 @@ namespace IPReport.Core.Entities.IPForensicsReports
         public required long AppUser_FK { get; set; }
 
         /// <summary>
-        /// Brings the details of the the linked AppUser
-        /// </summary>
-        [ForeignKey(nameof(AppUser_FK))]
-        public virtual AppUser? AppUser { get; set; }
-
-        /// <summary>
         /// Stores the IPAddress information
         /// </summary>
         [Required]

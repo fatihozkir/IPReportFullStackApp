@@ -11,16 +11,19 @@ namespace IPReport.EntityFramework.EntityFramework
         {
 
         }
-
-        public DbSet<AppUser> AppUsers { get; set; }
+       
         public DbSet<IPForensicsReport> IPForensicsReports { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(IpReportAppDbContext).Assembly);
-            
-            
+
+            //modelBuilder.Entity<IPForensicsReport>()
+            //   .HasQueryFilter(
+            //       "AppUserOwnershipFilter",
+            //       report => report.AppUser_FK == CurrentAppUserId);
+
             modelBuilder.ValidatePrimaryKeyTypes();
         }
     }

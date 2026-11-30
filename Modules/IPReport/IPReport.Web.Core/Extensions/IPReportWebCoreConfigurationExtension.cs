@@ -1,10 +1,4 @@
-﻿using IPReport.Application.Concretes.Managers;
-using IPReport.Application.Concretes.Services.Commands;
-using IPReport.Application.Concretes.Services.Queries;
-using IPReport.Application.Shared.Abstracts.Commands;
-using IPReport.Application.Shared.Abstracts.Managers;
-using IPReport.Application.Shared.Abstracts.Queries;
-using IPReport.EntityFramework.Extensions;
+﻿using IPReport.EntityFramework.Extensions;
 using IPReport.ExternalServices.Extensions;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -30,7 +24,7 @@ namespace IPReport.Web.Core.Extensions
 
             private IServiceCollection AddIPReportControllers()
             {
-                services.AddControllers().AddApplicationPart(typeof(ServiceCollection).Assembly);
+                services.AddControllers().AddApplicationPart(typeof(IPReportWebCoreConfigurationExtension).Assembly);
                 return services;
             }
 
@@ -38,7 +32,7 @@ namespace IPReport.Web.Core.Extensions
             {
                 ArgumentException.ThrowIfNullOrWhiteSpace(connectionString);
 
-                services.AddDbConfig(connectionString);
+                services.AddIPReportDbContext(connectionString);
                 return services;
             }
 
@@ -52,19 +46,16 @@ namespace IPReport.Web.Core.Extensions
 
             private IServiceCollection AddManagers()
             {
-                services.AddScoped<IAppUserManager, AppUserManager>();
                 return services;
             }
 
             private IServiceCollection AddQueryServices()
             {
-                services.AddScoped<IAppUserQueryAppService, AppUserQueryAppService>();
                 return services;
             }
 
             private IServiceCollection AddCommandServices()
             {
-                services.AddScoped<IAppUserCommandAppService, AppUserCommandAppService>();
                 return services;
             }
 

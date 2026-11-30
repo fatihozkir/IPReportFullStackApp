@@ -11,6 +11,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\SharedKernel\SharedKernel.Application\SharedKernel.Application.csproj" />
     <ProjectReference Include="..\IPReport.Application.Shared\IPReport.Application.Shared.csproj" />
     <ProjectReference Include="..\IPReport.Core\IPReport.Core.csproj" />
   </ItemGroup>

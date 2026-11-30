@@ -8,7 +8,12 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\SharedKernel\SharedKernel.Application\SharedKernel.Application.csproj" />
-    <ProjectReference Include="..\IPReport.Core\IPReport.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Abstracts\Commands\" />
+    <Folder Include="Abstracts\Managers\" />
+    <Folder Include="Abstracts\Queries\" />
   </ItemGroup>
 
 </Project>
