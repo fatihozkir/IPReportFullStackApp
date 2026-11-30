@@ -2,8 +2,10 @@
 using IPReport.Application.Shared.Abstracts.ExternalServices.AbuseAPIDB;
 using IPReport.Application.Shared.Abstracts.ExternalServices.IPAPI;
 using IPReport.Application.Shared.Abstracts.Queries;
-using IPReport.ExternalServices.Exceptions;
+using IPReport.Application.Shared.DTOs.AppUsers.Outputs;
+using IPReport.Core.Entities;
 using Microsoft.AspNetCore.Mvc;
+using SharedKernel.Security.Services.Passwords.Abstract;
 
 namespace IPReport.Web.Core.Controllers.AppUsers.v1
 {
@@ -15,12 +17,14 @@ namespace IPReport.Web.Core.Controllers.AppUsers.v1
         private readonly IAppUserQueryAppService _appUserQueryAppService;
         private readonly IIPAPIClient _ipClientService;
         private readonly IAbuseAPIDBClient _abuseAPIDBClient;
+        private readonly IPasswordSecurityService<OutputAppUserDto> _passwordSecurityService;
 
-        public AppUserQueryController(IAppUserQueryAppService appUserQueryAppService, IIPAPIClient ipClientService, IAbuseAPIDBClient abuseAPIDBClient)
+        public AppUserQueryController(IAppUserQueryAppService appUserQueryAppService, IIPAPIClient ipClientService, IAbuseAPIDBClient abuseAPIDBClient, IPasswordSecurityService<OutputAppUserDto> passwordSecurityService)
         {
             _appUserQueryAppService = appUserQueryAppService;
             _ipClientService = ipClientService;
             _abuseAPIDBClient = abuseAPIDBClient;
+            _passwordSecurityService = passwordSecurityService;
         }
 
         [HttpGet]
@@ -37,14 +41,20 @@ namespace IPReport.Web.Core.Controllers.AppUsers.v1
         {
             try
             {
-                var requestGeoLocation = _ipClientService.GetGeoLocationAsync(ipAddress, cancellationToken);
-                var requestAbuseReport = _abuseAPIDBClient.GetAbuseReportAsync(ipAddress, 90, cancellationToken);
-                await Task.WhenAll(requestGeoLocation, requestAbuseReport);
+                //var requestGeoLocation = _ipClientService.GetGeoLocationAsync(ipAddress, cancellationToken);
+                //var requestAbuseReport = _abuseAPIDBClient.GetAbuseReportAsync(ipAddress, 90, cancellationToken);
+                //await Task.WhenAll(requestGeoLocation, requestAbuseReport);
 
-                var geoLocationResult = await requestGeoLocation;
-                var abuseReportResult = await requestAbuseReport;
+                //var geoLocationResult = await requestGeoLocation;
+                //var abuseReportResult = await requestAbuseReport;
 
-                return Ok(new { geoLocationResult, abuseReportResult });
+                //return Ok(new { geoLocationResult, abuseReportResult });
+                var user = await _appUserQueryAppService.GetByIdAsync(1, cancellationToken);
+                if (user == null) return Ok();
+                var password = "FatihTest";
+                var hashedPassword = _passwordSecurityService.HashPassword(user, password);
+                var res = _passwordSecurityService.VerifyHashedPassword(user, hashedPassword, password);
+                return Ok();
             }
             catch (Exception ex)
             {

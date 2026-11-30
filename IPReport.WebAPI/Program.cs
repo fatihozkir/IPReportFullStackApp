@@ -8,7 +8,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' was not found.");
 
-builder.Services.AddSharedKernelApiVersioning();
+builder.Services.AddSharedKernelWebCoreConfigurations(builder.Configuration);
 builder.Services.AddIPReportModuleDependencies(builder.Configuration, connectionString);
 
 

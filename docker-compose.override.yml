@@ -4,11 +4,10 @@ services:
       - ASPNETCORE_ENVIRONMENT=Development
       - ASPNETCORE_HTTP_PORTS=8080
       - ConnectionStrings__DefaultConnection=Server=mysql;Port=3306;Database=ipreport;User=ipreport_app;Password=${MYSQL_PASSWORD}
+      - Security__DataEncryption__KeyBase64=${DATA_ENCRYPTION_KEY_BASE64:?Encryption key is required}
+      - ExternalServices__AbuseIPDB__ApiKey=${ABUSEIPDB_API_KEY:?AbuseIPDB API key is required} 
     ports:
       - "8080"
-    volumes:
-      - ${APPDATA}/Microsoft/UserSecrets:/home/app/.microsoft/usersecrets:ro
-      - ${APPDATA}/Microsoft/UserSecrets:/root/.microsoft/usersecrets:ro
   
   ipreport.angular.app:
     build:
