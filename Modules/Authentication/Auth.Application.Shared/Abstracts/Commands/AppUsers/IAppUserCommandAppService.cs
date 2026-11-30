@@ -5,6 +5,6 @@ namespace Auth.Application.Shared.Abstracts.Commands
 {
     public partial interface IAppUserCommandAppService
     {
-        Task<OutputAppUserDto> Register(SaveAppUserDto saveAppUserDto, CancellationToken cancellationToken);
+        Task<OutputRegisterUserDto> Register(InputRegisterUserDto inputRegisterUserDto, CancellationToken cancellationToken);
     }
 }

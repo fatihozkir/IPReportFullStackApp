@@ -12,13 +12,10 @@ namespace Auth.Application.Concretes.Managers
         {
         }
 
-        public async Task<AppUser?> GetByCredentialsAsync(string email, string passwordHash, CancellationToken cancellationToken)
+        public async Task<AppUser?> GetByEmailAsync(string email, CancellationToken cancellationToken)
         {
             var query = GetQuery();
-            var result = await query.FirstOrDefaultAsync(
-                x => x.Email == email && x.PasswordHash == passwordHash,
-                cancellationToken);
-
+            var result = await query.FirstOrDefaultAsync(x => x.Email == email, cancellationToken);
             return result;
         }
     }

@@ -2,23 +2,25 @@
 
 namespace Auth.Application.Shared.DTOs.AppUsers.Inputs
 {
-    public partial record SaveAppUserDto
+    public partial record InputRegisterUserDto
     {
         [Required]
         [MaxLength(100)]
-        public required string FirstName { get; init; }
+        [MinLength(2)]
+        public string FirstName { get; init; }
 
         [Required]
         [MaxLength(100)]
-        public required string LastName { get; init; }
+        [MinLength(2)]
+        public string LastName { get; init; }
 
         [Required]
         [EmailAddress]
         [MaxLength(254)]
-        public required string Email { get; init; }
+        public string Email { get; init; }
 
         [Required]
         [MaxLength(500)]
-        public required string Password { get; init; }
+        public string Password { get; init; }
     }
 }

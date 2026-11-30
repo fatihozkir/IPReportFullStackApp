@@ -12,4 +12,9 @@
 		<PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="10.0.12" />
 	</ItemGroup>
 
+	<ItemGroup>
+	  <Folder Include="Services\AccessTokens\Abstracts\" />
+	  <Folder Include="Services\AccessTokens\Concretes\" />
+	</ItemGroup>
+
 </Project>

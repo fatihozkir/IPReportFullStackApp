@@ -37,7 +37,7 @@ namespace Auth.Core.Entities
         /// </summary>
         [Required]
         [MaxLength(500)]
-        public required string PasswordHash { get; set; }
+        public string PasswordHash { get; set; }
 
     }
 }

@@ -5,6 +5,7 @@ namespace Auth.Application.Abstracts.Managers
 {
     public partial interface IAppUserManager : IManagerBase<AppUser, long>
     {
-        Task<AppUser?> GetByCredentialsAsync(string email, string password, CancellationToken cancellationToken);
+        Task<AppUser?> GetByEmailAsync(string email, CancellationToken cancellationToken);
+
     }
 }

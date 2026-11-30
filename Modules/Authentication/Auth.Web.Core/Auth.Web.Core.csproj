@@ -16,9 +16,5 @@
 	  <ProjectReference Include="..\Auth.Application\Auth.Application.csproj" />
 	  <ProjectReference Include="..\Auth.EntityFramework\Auth.EntityFramework.csproj" />
 	</ItemGroup>
-
-	<ItemGroup>
-	  <Folder Include="Controllers\" />
-	</ItemGroup>
 	
 </Project>
