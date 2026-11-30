@@ -1,10 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace SharedKernel.Security.Services.Data.Abstract
+﻿namespace SharedKernel.Security.Services.Data.Abstract
 {
     public interface IDataSecurityService
     {
+        string Encrypt(string plainText, string associatedData);
+        string Decrypt(string encryptedPayload, string associatedData);
     }
 }

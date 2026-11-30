@@ -2,7 +2,7 @@
 {
     public interface IPasswordSecurityService<TUser> where TUser : class
     {
-        public string HashPassword(TUser user, string password);
-        public bool VerifyHashedPassword(TUser user, string hashedPassword, string plainPassword);
+        string HashPassword(TUser user, string password);
+        bool VerifyHashedPassword(TUser user, string hashedPassword, string plainPassword);
     }
 }
