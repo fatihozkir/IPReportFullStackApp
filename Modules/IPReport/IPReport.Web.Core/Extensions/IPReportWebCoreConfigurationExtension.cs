@@ -1,4 +1,10 @@
-﻿using IPReport.EntityFramework.Extensions;
+﻿using IPReport.Application.Abstracts.Managers.IPForensicsReports;
+using IPReport.Application.Concretes.Managers.IPForensicsReports;
+using IPReport.Application.Concretes.Services.Commands.IPForensicsReports;
+using IPReport.Application.Concretes.Services.Queries.IPForensicsReports;
+using IPReport.Application.Shared.Abstracts.Commands.IPForensics;
+using IPReport.Application.Shared.Abstracts.Queries.IPForensics;
+using IPReport.EntityFramework.Extensions;
 using IPReport.ExternalServices.Extensions;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -46,16 +52,19 @@ namespace IPReport.Web.Core.Extensions
 
             private IServiceCollection AddManagers()
             {
+                services.AddScoped<IIPForensicsReportManager, IPForensicsReportManager>();
                 return services;
             }
 
             private IServiceCollection AddQueryServices()
             {
+                services.AddScoped<IIPForensicsReportQueryAppService, IPForensicsReportQueryAppService>();
                 return services;
             }
 
             private IServiceCollection AddCommandServices()
             {
+                services.AddScoped<IIPForensicsReportCommandAppService, IPForensicsReportCommandAppService>();
                 return services;
             }
 

@@ -21,7 +21,7 @@ namespace Auth.Application.Concretes.Services.Commands
             _passwordSecurityService = passwordSecurityService;
         }
 
-        public async Task<OutputRegisterUserDto> Register(InputRegisterUserDto inputRegisterUserDto, CancellationToken cancellationToken)
+        public async Task<OutputUserDto> Register(InputRegisterUserDto inputRegisterUserDto, CancellationToken cancellationToken)
         {
             var email = inputRegisterUserDto.Email.Trim();
             var firstName = inputRegisterUserDto.FirstName.TrimStart().TrimEnd();
@@ -51,7 +51,7 @@ namespace Auth.Application.Concretes.Services.Commands
             var savedUser = await _appUserManager.InsertAsync(appUser, cancellationToken);
             if (savedUser == null) throw new InvalidOperationException("User could not be saved. Please get in touch with the system admin");
 
-            var outputResult = new OutputRegisterUserDto(savedUser.Id, savedUser.FirstName, savedUser.LastName, savedUser.Email);
+            var outputResult = new OutputUserDto(savedUser.Id, savedUser.FirstName, savedUser.LastName, savedUser.Email);
             return outputResult;
 
         }

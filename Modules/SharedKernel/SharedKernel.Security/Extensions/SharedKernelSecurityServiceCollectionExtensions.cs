@@ -3,6 +3,8 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using SharedKernel.Security.Options.Security;
+using SharedKernel.Security.Services.AccessTokens.Abstracts;
+using SharedKernel.Security.Services.AccessTokens.Concretes;
 using SharedKernel.Security.Services.Data.Abstract;
 using SharedKernel.Security.Services.Data.Concretes;
 using SharedKernel.Security.Services.Passwords.Abstract;
@@ -12,11 +14,12 @@ namespace SharedKernel.Security.Extensions
 {
     public static class SharedKernelSecurityServiceCollectionExtensions
     {
-        private static int BUFFER_SIZE = 32;
+        private const int KEY_SIZE_IN_BYTES = 32;
         extension(IServiceCollection services)
         {
             public IServiceCollection AddSharedKernelSecurityConfigurations(IConfiguration configuration)
             {
+                services.AddJwtSecurityConfig(configuration);
                 services.AddDataSecurityConfig(configuration);
                 services.AddSharedKernelSecurityServicDependencies();
                 return services;
@@ -24,6 +27,7 @@ namespace SharedKernel.Security.Extensions
 
             private IServiceCollection AddSharedKernelSecurityServicDependencies()
             {
+                services.TryAddSingleton<IAccessTokenService, AccessTokenService>();
                 services.TryAddTransient<IDataSecurityService, DataSecurityService>();
 
                 services.TryAddTransient(typeof(IPasswordHasher<>), typeof(PasswordHasher<>));
@@ -35,22 +39,36 @@ namespace SharedKernel.Security.Extensions
             {
                 services.AddOptions<DataSecurityOption>()
                     .Bind(configuration.GetRequiredSection(DataSecurityOption.SectionName))
-                    .Validate(opt => IsValidEncryptionKey(opt.KeyBase64), $"KeyBase64 Data encryption key must be a valid Base64 encoded 32 byte key")
+                    .Validate(opt => IsValidBase64Key(opt.KeyBase64), $"KeyBase64 Data encryption key must be a valid Base64 encoded 32 byte key")
                     .ValidateOnStart();
+                return services;
+            }
+
+            private IServiceCollection AddJwtSecurityConfig(IConfiguration configuration)
+            {
+                services.AddOptions<JwtSecurityOption>()
+                    .Bind(configuration.GetRequiredSection(JwtSecurityOption.SectionName))
+                    .Validate(option => !string.IsNullOrWhiteSpace(option.Issuer), "Jwt issuer cannot be null empty or whitespace!")
+                    .Validate(option => !string.IsNullOrWhiteSpace(option.Audience), "Jwt cannot be null empty or whitespace!")
+                    .Validate(option => IsValidBase64Key(option.SigningKeyBase64), "Jwt signing key must be a Base64 encoded 32 byte key.")
+                    .Validate(option => option.AccessTokenLifetimeInMinutes > 0, "Access token lifetime must be greater than zero.")
+                    .ValidateOnStart();
+
+
                 return services;
             }
         }
 
-        private static bool IsValidEncryptionKey(string? keyBase64)
+        private static bool IsValidBase64Key(string? keyBase64)
         {
             if (string.IsNullOrWhiteSpace(keyBase64))
             {
                 return false;
             }
 
-            Span<byte> keyBuffer = stackalloc byte[BUFFER_SIZE];
+            Span<byte> keyBuffer = stackalloc byte[KEY_SIZE_IN_BYTES];
             var isDecoded = Convert.TryFromBase64String(keyBase64, keyBuffer, out int bytesWritten);
-            return isDecoded && bytesWritten == BUFFER_SIZE;
+            return isDecoded && bytesWritten == KEY_SIZE_IN_BYTES;
 
         }
     }

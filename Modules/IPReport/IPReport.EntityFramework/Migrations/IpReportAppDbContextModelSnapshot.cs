@@ -25,57 +25,18 @@ namespace IPReport.EntityFramework.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("bigint");
 
-                    b.Property<byte>("AbuseConfidenceScore")
-                        .HasColumnType("tinyint unsigned");
-
                     b.Property<long>("AppUser_FK")
                         .HasColumnType("bigint");
-
-                    b.Property<string>("City")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("varchar(100)");
-
-                    b.Property<string>("Continent")
-                        .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("varchar(20)");
-
-                    b.Property<string>("Country")
-                        .IsRequired()
-                        .HasMaxLength(60)
-                        .HasColumnType("varchar(60)");
 
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime(6)");
 
-                    b.Property<string>("IPAddress")
+                    b.Property<string>("EncryptedReport")
                         .IsRequired()
-                        .HasMaxLength(45)
-                        .HasColumnType("varchar(45)");
+                        .HasColumnType("longtext");
 
-                    b.Property<bool>("IsHosting")
-                        .HasColumnType("tinyint(1)");
-
-                    b.Property<bool>("IsMobile")
-                        .HasColumnType("tinyint(1)");
-
-                    b.Property<bool>("IsProxy")
-                        .HasColumnType("tinyint(1)");
-
-                    b.Property<bool>("IsTor")
-                        .HasColumnType("tinyint(1)");
-
-                    b.Property<DateTime>("LastReportedDate")
-                        .HasColumnType("datetime(6)");
-
-                    b.Property<string>("Region")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("varchar(100)");
-
-                    b.Property<long>("TotalReports")
-                        .HasColumnType("bigint");
+                    b.Property<Guid>("EncryptionContextId")
+                        .HasColumnType("char(36)");
 
                     b.HasKey("Id");
 

@@ -7,6 +7,7 @@ using Auth.Application.Shared.Exceptions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using SharedKernel.Application.Security.Users;
 
 namespace Auth.Web.Core.Controllers.V1
 {
@@ -17,13 +18,15 @@ namespace Auth.Web.Core.Controllers.V1
     {
         private readonly IAppUserQueryAppService _appUserQueryAppService;
         private readonly IAppUserCommandAppService _appUserCommandAppService;
+        private readonly ICurrentUser _currentUser;
 
-        public AuthController(IAppUserQueryAppService appUserQueryAppService, IAppUserCommandAppService appUserCommandAppService)
+
+        public AuthController(IAppUserQueryAppService appUserQueryAppService, IAppUserCommandAppService appUserCommandAppService, ICurrentUser currentUser)
         {
             _appUserQueryAppService = appUserQueryAppService;
             _appUserCommandAppService = appUserCommandAppService;
+            _currentUser = currentUser;
         }
-
 
         [HttpPost]
         [AllowAnonymous]
@@ -31,7 +34,7 @@ namespace Auth.Web.Core.Controllers.V1
         {
             try
             {
-                var result = await _appUserQueryAppService.GetByCredentialsAsync(inputLoginUserDto.Email, inputLoginUserDto.Password, cancellationToken);
+                var result = await _appUserQueryAppService.GetLoginUserByCredentialsAsync(inputLoginUserDto.Email, inputLoginUserDto.Password, cancellationToken);
                 if (result == null)
                 {
                     return Unauthorized(new ProblemDetails
@@ -41,8 +44,6 @@ namespace Auth.Web.Core.Controllers.V1
                         Detail = "Invalid email address or password."
                     });
                 }
-
-                //var outputLoginResult = new OutputLoginResultDto();
                 return Ok(result);
 
             }

@@ -2,7 +2,7 @@
 
 namespace Auth.Application.Shared.DTOs.AppUsers.Inputs
 {
-    public record InputLoginUserDto
+    public sealed partial record InputLoginUserDto
     {
         [Required]
         [EmailAddress]

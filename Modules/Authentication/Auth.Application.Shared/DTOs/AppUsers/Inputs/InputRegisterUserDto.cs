@@ -2,7 +2,7 @@
 
 namespace Auth.Application.Shared.DTOs.AppUsers.Inputs
 {
-    public partial record InputRegisterUserDto
+    public sealed partial record InputRegisterUserDto
     {
         [Required]
         [MaxLength(100)]

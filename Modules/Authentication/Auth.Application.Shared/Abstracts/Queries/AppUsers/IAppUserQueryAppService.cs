@@ -4,8 +4,8 @@ namespace Auth.Application.Shared.Abstracts.Queries
 {
     public partial interface IAppUserQueryAppService
     {
-        Task<OutputRegisterUserDto?> GetByCredentialsAsync(string email, string password, CancellationToken cancellationToken);
+        Task<OutputLoginResultDto?> GetLoginUserByCredentialsAsync(string email, string password, CancellationToken cancellationToken);
 
-        Task<OutputRegisterUserDto?> GetByIdAsync(long id, CancellationToken cancellationToken);
+        Task<OutputUserDto?> GetByIdAsync(long id, CancellationToken cancellationToken);
     }
 }
