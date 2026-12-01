@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Builder;
+﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.Hosting;
 using Scalar.AspNetCore;
 
@@ -12,9 +13,11 @@ namespace SharedKernel.Web.Core.Extensions
             {
                 if (app.Environment.IsDevelopment())
                 {
-                    app.MapOpenApi().WithDocumentPerVersion();
+                    app.MapOpenApi().WithDocumentPerVersion().AllowAnonymous();
                     app.MapScalarApiReference(opt =>
                     {
+                        opt.AddPreferredSecuritySchemes(JwtBearerDefaults.AuthenticationScheme);
+
                         var descriptions = app.DescribeApiVersions();
                         var count = descriptions.Count;
 
@@ -24,7 +27,7 @@ namespace SharedKernel.Web.Core.Extensions
                             var groupName = description.GroupName;
                             opt.AddDocument(documentName: groupName, title: groupName, isDefault: i == count - 1);
                         }
-                    });
+                    }).AllowAnonymous();
                 }
 
                 return app;

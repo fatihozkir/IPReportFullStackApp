@@ -20,7 +20,7 @@ namespace SharedKernel.Security.Services.Passwords.Concretes
         public bool VerifyHashedPassword(TUser user, string hashedPassword, string plainPassword)
         {
             ValidateParameters(user, plainPassword);
-            if (string.IsNullOrWhiteSpace(hashedPassword)) throw new ArgumentNullException($"{nameof(hashedPassword)} cannot bne null empty or whitespace!");
+            if (string.IsNullOrWhiteSpace(hashedPassword)) throw new ArgumentNullException($"{nameof(hashedPassword)} cannot be null empty or whitespace!");
 
             var result = _passwordHasher.VerifyHashedPassword(user, hashedPassword, plainPassword);
             return result == PasswordVerificationResult.Success;

@@ -1,21 +1,29 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
-  </PropertyGroup>
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
 
-  <ItemGroup>
-    <PackageReference Include="Asp.Versioning.Mvc" Version="10.2.1" />
-    <PackageReference Include="Asp.Versioning.Mvc.ApiExplorer" Version="10.2.1" />
-    <PackageReference Include="Asp.Versioning.OpenApi" Version="10.2.1" />
-    <PackageReference Include="Scalar.AspNetCore" Version="3.2.0" />
-    <PackageReference Include="Scalar.AspNetCore.Microsoft" Version="3.2.0" />
-  </ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="Asp.Versioning.Mvc" Version="10.2.1" />
+		<PackageReference Include="Asp.Versioning.Mvc.ApiExplorer" Version="10.2.1" />
+		<PackageReference Include="Asp.Versioning.OpenApi" Version="10.2.1" />
+		<PackageReference Include="Scalar.AspNetCore" Version="3.2.0" />
+		<PackageReference Include="Scalar.AspNetCore.Microsoft" Version="3.2.0" />
+		<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.12" />
+	</ItemGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\SharedKernel.Security\SharedKernel.Security.csproj" />
-  </ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\SharedKernel.Application\SharedKernel.Application.csproj" />
+		<ProjectReference Include="..\SharedKernel.Security\SharedKernel.Security.csproj" />
+	</ItemGroup>
+
+
+
+	<ItemGroup>
+		<Folder Include="Middlewares\" />
+	</ItemGroup>
 
 </Project>

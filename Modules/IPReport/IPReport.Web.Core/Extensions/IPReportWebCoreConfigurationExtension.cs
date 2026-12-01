@@ -1,9 +1,9 @@
-﻿using IPReport.Application.Concretes.Managers;
-using IPReport.Application.Concretes.Services.Commands;
-using IPReport.Application.Concretes.Services.Queries;
-using IPReport.Application.Shared.Abstracts.Commands;
-using IPReport.Application.Shared.Abstracts.Managers;
-using IPReport.Application.Shared.Abstracts.Queries;
+﻿using IPReport.Application.Abstracts.Managers.IPForensicsReports;
+using IPReport.Application.Concretes.Managers.IPForensicsReports;
+using IPReport.Application.Concretes.Services.Commands.IPForensicsReports;
+using IPReport.Application.Concretes.Services.Queries.IPForensicsReports;
+using IPReport.Application.Shared.Abstracts.Commands.IPForensics;
+using IPReport.Application.Shared.Abstracts.Queries.IPForensics;
 using IPReport.EntityFramework.Extensions;
 using IPReport.ExternalServices.Extensions;
 using Microsoft.Extensions.Configuration;
@@ -30,7 +30,7 @@ namespace IPReport.Web.Core.Extensions
 
             private IServiceCollection AddIPReportControllers()
             {
-                services.AddControllers().AddApplicationPart(typeof(ServiceCollection).Assembly);
+                services.AddControllers().AddApplicationPart(typeof(IPReportWebCoreConfigurationExtension).Assembly);
                 return services;
             }
 
@@ -38,7 +38,7 @@ namespace IPReport.Web.Core.Extensions
             {
                 ArgumentException.ThrowIfNullOrWhiteSpace(connectionString);
 
-                services.AddDbConfig(connectionString);
+                services.AddIPReportDbContext(connectionString);
                 return services;
             }
 
@@ -52,19 +52,19 @@ namespace IPReport.Web.Core.Extensions
 
             private IServiceCollection AddManagers()
             {
-                services.AddScoped<IAppUserManager, AppUserManager>();
+                services.AddScoped<IIPForensicsReportManager, IPForensicsReportManager>();
                 return services;
             }
 
             private IServiceCollection AddQueryServices()
             {
-                services.AddScoped<IAppUserQueryAppService, AppUserQueryAppService>();
+                services.AddScoped<IIPForensicsReportQueryAppService, IPForensicsReportQueryAppService>();
                 return services;
             }
 
             private IServiceCollection AddCommandServices()
             {
-                services.AddScoped<IAppUserCommandAppService, AppUserCommandAppService>();
+                services.AddScoped<IIPForensicsReportCommandAppService, IPForensicsReportCommandAppService>();
                 return services;
             }
 

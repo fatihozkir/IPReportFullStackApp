@@ -17,5 +17,9 @@
     <ProjectReference Include="..\IPReport.EntityFramework\IPReport.EntityFramework.csproj" />
     <ProjectReference Include="..\IPReport.ExternalServices\IPReport.ExternalServices.csproj" />
   </ItemGroup>
+	
+  <ItemGroup>
+    <Folder Include="Controllers\V1\" />
+  </ItemGroup>
 
 </Project>

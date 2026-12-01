@@ -8,6 +8,13 @@
     <Project Path="IPReport.WebAPI/IPReport.WebAPI.csproj" />
   </Folder>
   <Folder Name="/modules/" />
+  <Folder Name="/modules/Authentication/">
+    <Project Path="Modules/Authentication/Auth.Application.Shared/Auth.Application.Shared.csproj" Id="02461887-68f0-45db-ac21-b426d8894f65" />
+    <Project Path="Modules/Authentication/Auth.Application/Auth.Application.csproj" Id="92dbd495-651f-4d44-9dba-2b6dc311c061" />
+    <Project Path="Modules/Authentication/Auth.Core/Auth.Core.csproj" Id="1b563a90-199e-4835-8508-071aa382e5ea" />
+    <Project Path="Modules/Authentication/Auth.EntityFramework/Auth.EntityFramework.csproj" Id="00eebb05-adc5-4b0e-9b4b-bf7e4e7bd079" />
+    <Project Path="Modules/Authentication/Auth.Web.Core/Auth.Web.Core.csproj" Id="1f9701ef-a2ef-4349-8cac-7d367f6be7bb" />
+  </Folder>
   <Folder Name="/modules/IPReport/">
     <Project Path="Modules/IPReport/IPReport.Application.Shared/IPReport.Application.Shared.csproj" Id="5885d7e1-522f-4d15-b01f-3dc3eba8cbed" />
     <Project Path="Modules/IPReport/IPReport.Application/IPReport.Application.csproj" Id="b90e7bd9-875f-4175-97ce-87ce2ad5e864" />

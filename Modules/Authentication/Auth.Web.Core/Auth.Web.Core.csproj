@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+	<ItemGroup>
+		<FrameworkReference Include="Microsoft.AspNetCore.App" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\..\SharedKernel\SharedKernel.Web.Core\SharedKernel.Web.Core.csproj" />
+	  <ProjectReference Include="..\Auth.Application.Shared\Auth.Application.Shared.csproj" />
+	  <ProjectReference Include="..\Auth.Application\Auth.Application.csproj" />
+	  <ProjectReference Include="..\Auth.EntityFramework\Auth.EntityFramework.csproj" />
+	</ItemGroup>
+	
+</Project>
