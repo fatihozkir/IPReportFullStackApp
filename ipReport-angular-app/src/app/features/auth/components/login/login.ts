@@ -4,6 +4,7 @@ import { AuthStateService } from '../../state/auth.state.service';
 import { AuthDataService } from '../../services/auth.data.service';
 import { ToasterService } from '../../../../core/services/toaster.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login-page',
@@ -17,6 +18,7 @@ export class LoginPage {
   private readonly _authDataService = inject(AuthDataService);
   private readonly _authStateService = inject(AuthStateService);
   private readonly _toasterService = inject(ToasterService);
+  private readonly _router = inject(Router);
 
   readonly form = this._formBuilder.nonNullable.group({
     email: ['', [Validators.required, Validators.email]],
@@ -40,6 +42,7 @@ export class LoginPage {
             accessTokenExpiresAtUtc: result.accessTokenExpiresAtUtc
           });
           this._toasterService.success('Login successful');
+          this._router.navigate(['/reports/create'])
         },
         error: (error) => {
           this._toasterService.error(error.error?.detail || 'Login failed');

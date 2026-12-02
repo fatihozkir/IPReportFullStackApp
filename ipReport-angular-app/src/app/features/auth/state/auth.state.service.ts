@@ -4,22 +4,22 @@ import { AuthState } from '../models/auth.models';
 
 @Injectable({providedIn: 'root'})
 export class AuthStateService {
-  private readonly _authStateSubject = new BehaviorSubject<AuthState | undefined>({
+  private readonly _authState$ = new BehaviorSubject<AuthState | undefined>({
     user: null,
     accessToken: null,
     accessTokenExpiresAtUtc: null
   });
-  public readonly authStateSubject = this._authStateSubject.asObservable();
+  public readonly authState$ = this._authState$.asObservable();
 
   setAuthState(authState: AuthState): void {
-    this._authStateSubject.next(authState);
+    this._authState$.next(authState);
   }
 
   getAuthState(): AuthState | undefined {
-    return this._authStateSubject.value;
+    return this._authState$.value;
   }
 
   logout(): void {
-    this._authStateSubject.next(undefined);
+    this._authState$.next(undefined);
   }
 }

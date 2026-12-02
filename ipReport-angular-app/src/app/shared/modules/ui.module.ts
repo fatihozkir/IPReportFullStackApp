@@ -26,7 +26,7 @@ const uiModules = [
   MatSnackBarModule,
   MatTableModule,
   MatToolbarModule,
-  MatIconModule,
+  MatIconModule
 ];
 
 @NgModule({

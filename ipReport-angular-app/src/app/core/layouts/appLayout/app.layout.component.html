@@ -1,0 +1,23 @@
+﻿<div class="app-shell">
+  <mat-toolbar class="topbar">
+    <a class="brand" routerLink="/reports/create" aria-label=" home">
+      IP Reporting
+    </a>
+
+    <nav class="primary-nav" aria-label="Primary navigation">
+      <a mat-button routerLink="/reports/create" routerLinkActive="active-link">Create report</a>
+      <a mat-button routerLink="/reports/saved" routerLinkActive="active-link">Saved reports</a>
+    </nav>
+
+    <span class="spacer"></span>
+
+    <div class="user-area">
+      <span class="user-name">{{ (user$ | async)?.fullName }}</span>
+      <button mat-stroked-button type="button" (click)="logout()">Log out</button>
+    </div>
+  </mat-toolbar>
+
+  <main>
+    <router-outlet/>
+  </main>
+</div>
