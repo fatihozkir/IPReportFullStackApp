@@ -11,6 +11,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatTableModule } from '@angular/material/table';
 import { MatToolbarModule } from '@angular/material/toolbar';
+import { MatIconModule } from '@angular/material/icon';
 
 const uiModules = [
   MatButtonModule,
@@ -24,11 +25,13 @@ const uiModules = [
   MatProgressSpinnerModule,
   MatSnackBarModule,
   MatTableModule,
-  MatToolbarModule
+  MatToolbarModule,
+  MatIconModule,
 ];
 
 @NgModule({
   imports: uiModules,
   exports: uiModules
 })
-export class UiModule {}
+export class UiModule {
+}

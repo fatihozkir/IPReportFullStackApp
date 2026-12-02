@@ -2,6 +2,7 @@
 import { FormBuilder, Validators } from '@angular/forms';
 import { AuthStateService } from '../../state/auth.state.service';
 import { AuthDataService } from '../../services/auth.data.service';
+import { ToasterService } from '../../../../core/services/toaster.service';
 
 @Component({
   selector: 'app-login-page',
@@ -13,6 +14,7 @@ export class LoginPage {
   private readonly _formBuilder = inject(FormBuilder);
   private readonly _authDataService = inject(AuthDataService);
   private readonly _authStateService = inject(AuthStateService);
+  private readonly _toasterService = inject(ToasterService);
 
   readonly form = this._formBuilder.nonNullable.group({
     email: ['', [Validators.required, Validators.email]],
@@ -24,8 +26,8 @@ export class LoginPage {
       this.form.markAllAsTouched();
       return;
     }
-    const {email, password} = this.form.controls;
-    this._authDataService.login(email.value, password.value)
+    const {email, password} = this.form.getRawValue();
+    this._authDataService.login(email, password)
       .subscribe({
         next: (result) => {
           if (!result) return;
@@ -34,10 +36,10 @@ export class LoginPage {
             accessToken: result.accessToken,
             accessTokenExpiresAtUtc: result.accessTokenExpiresAtUtc
           });
-          console.log('Login successful', result);
+          this._toasterService.success('Login successful');
         },
         error: (error) => {
-          console.error('Login failed', error);
+          this._toasterService.error(error.error?.detail || 'Login failed');
         }
       });
   }

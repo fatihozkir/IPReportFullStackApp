@@ -1,0 +1,11 @@
+﻿@use '../shared-auth';
+
+.password-grid mat-form-field {
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.checkbox-error {
+  color: #b00020;
+  font-size: 14px;
+}
