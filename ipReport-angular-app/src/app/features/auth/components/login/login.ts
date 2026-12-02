@@ -1,8 +1,9 @@
-﻿import { Component, inject } from '@angular/core';
+﻿import { Component, DestroyRef, inject } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { AuthStateService } from '../../state/auth.state.service';
 import { AuthDataService } from '../../services/auth.data.service';
 import { ToasterService } from '../../../../core/services/toaster.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-login-page',
@@ -11,6 +12,7 @@ import { ToasterService } from '../../../../core/services/toaster.service';
   standalone: false
 })
 export class LoginPage {
+  private readonly _destroyRef = inject(DestroyRef);
   private readonly _formBuilder = inject(FormBuilder);
   private readonly _authDataService = inject(AuthDataService);
   private readonly _authStateService = inject(AuthStateService);
@@ -28,6 +30,7 @@ export class LoginPage {
     }
     const {email, password} = this.form.getRawValue();
     this._authDataService.login(email, password)
+      .pipe(takeUntilDestroyed(this._destroyRef))
       .subscribe({
         next: (result) => {
           if (!result) return;

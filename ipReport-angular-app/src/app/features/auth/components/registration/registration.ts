@@ -1,10 +1,11 @@
-﻿import { Component, inject } from '@angular/core';
+﻿import { Component, DestroyRef, inject } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthStateService } from '../../state/auth.state.service';
 import { matchingPasswords } from '../../statics/auth.validators';
 import { AuthDataService } from '../../services/auth.data.service';
 import { ToasterService } from '../../../../core/services/toaster.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-registration-page',
@@ -13,6 +14,7 @@ import { ToasterService } from '../../../../core/services/toaster.service';
   standalone: false
 })
 export class RegistrationPage {
+  private readonly _destroyRef = inject(DestroyRef);
   private readonly _formBuilder = inject(FormBuilder);
   private readonly _authDataService = inject(AuthDataService);
   private readonly _router = inject(Router);
@@ -41,16 +43,18 @@ export class RegistrationPage {
       lastName: lastName,
       email: email,
       password: password
-    }).subscribe({
-      next: (result) => {
-        if (!result) return;
-        this._toasterService.success('User Registered successfully!');
-        this._router.navigate(['/login']);
-      },
-      error: (error) => {
-        this._toasterService.error(error.error?.detail || 'User Registration failed');
-      }
-    });
+    })
+      .pipe(takeUntilDestroyed(this._destroyRef))
+      .subscribe({
+        next: (result) => {
+          if (!result) return;
+          this._toasterService.success('User Registered successfully! Please login to continue from the login screen');
+          this._router.navigate(['/login']);
+        },
+        error: (error) => {
+          this._toasterService.error(error.error?.detail || 'User Registration failed');
+        }
+      });
   }
 
   togglePassword() {
