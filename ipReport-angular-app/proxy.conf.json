@@ -2,9 +2,6 @@
   "/api": {
     "target": "http://ipreport.webapi:8080",
     "secure": false,
-    "changeOrigin": true,
-    "pathRewrite": {
-      "^/api": ""
-    }
+    "changeOrigin": true
   }
 }

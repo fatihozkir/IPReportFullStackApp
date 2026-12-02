@@ -32,9 +32,9 @@ namespace Auth.Application.Concretes.Services.Queries
             var isPasswordVerified = _passwordSecurityService.VerifyHashedPassword(appUser, appUser.PasswordHash, password);
             if (!isPasswordVerified) return null;
 
-            var accessToken = _accessTokenService.Generate(appUser.Id.ToString(CultureInfo.InvariantCulture), appUser.Email);
+            var accessToken = _accessTokenService.Generate(appUser.Id.ToString(), appUser.Email);
 
-            var dtoResult = new OutputLoginResultDto(accessToken.Token, accessToken.ExpiresAtUtc);
+            var dtoResult = new OutputLoginResultDto(appUser.Id, appUser.FirstName, appUser.LastName, accessToken.Token, accessToken.ExpiresAtUtc);
             return dtoResult;
         }
 

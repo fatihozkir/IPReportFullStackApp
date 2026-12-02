@@ -21,6 +21,7 @@ namespace Auth.Application.Shared.DTOs.AppUsers.Inputs
 
         [Required]
         [MaxLength(500)]
+        [MinLength(6)]
         public string Password { get; init; }
     }
 }

@@ -37,19 +37,14 @@ namespace Auth.Web.Core.Controllers.V1
                 var result = await _appUserQueryAppService.GetLoginUserByCredentialsAsync(inputLoginUserDto.Email, inputLoginUserDto.Password, cancellationToken);
                 if (result == null)
                 {
-                    return Unauthorized(new ProblemDetails
-                    {
-                        Status = StatusCodes.Status401Unauthorized,
-                        Title = "Authentication failed",
-                        Detail = "Invalid email address or password."
-                    });
+                    return Problem(detail: "Invalid email address or password.", title: "Authentication failed", statusCode: StatusCodes.Status401Unauthorized);
                 }
                 return Ok(result);
 
             }
             catch (ArgumentException ex)
             {
-                return UnprocessableEntity(ex.Message);
+                return Problem(detail: ex.Message, title: "One or more validation error occurred", statusCode: StatusCodes.Status422UnprocessableEntity);
             }
 
         }
@@ -67,12 +62,7 @@ namespace Auth.Web.Core.Controllers.V1
             }
             catch (UserAlreadyRegisteredException ex)
             {
-                return Conflict(new ProblemDetails
-                {
-                    Status = StatusCodes.Status409Conflict,
-                    Title = "Registration conflicted",
-                    Detail = ex.Message
-                });
+                return Problem(detail: ex.Message, title: "Registration conflicted", statusCode: StatusCodes.Status409Conflict);
             }
             catch (InvalidOperationException ex)
             {
@@ -80,7 +70,7 @@ namespace Auth.Web.Core.Controllers.V1
             }
             catch (ArgumentException ex)
             {
-                return UnprocessableEntity(new { message = ex.Message });
+                return Problem(detail: ex.Message, title: "One or more validation error occurred", statusCode: StatusCodes.Status422UnprocessableEntity);
             }
         }
     }

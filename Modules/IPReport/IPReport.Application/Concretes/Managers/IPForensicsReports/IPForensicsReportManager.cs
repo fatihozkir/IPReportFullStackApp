@@ -18,7 +18,7 @@ namespace IPReport.Application.Concretes.Managers.IPForensicsReports
             if (skip < 0) throw new ArgumentException($"{nameof(skip)} cannot be lower than 0!");
 
             var query = GetQuery();
-            var result = await query.Skip(skip).Take(take).ToListAsync(cancellationToken);
+            var result = await query.OrderByDescending(x => x.CreatedDate).Skip(skip).Take(take).ToListAsync(cancellationToken);
 
             return result;
         }

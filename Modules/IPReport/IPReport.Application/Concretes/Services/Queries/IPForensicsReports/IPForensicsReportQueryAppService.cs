@@ -28,6 +28,9 @@ namespace IPReport.Application.Concretes.Services.Queries.IPForensicsReports
             var mappedResult = JsonSerializer.Deserialize<OutputIPForensicsReportDto>(decryptedReport);
             if (mappedResult == null) return null;
 
+            mappedResult.Id = report.Id;
+            mappedResult.CreatedDate = report.CreatedDate;
+
             return mappedResult;
         }
 
