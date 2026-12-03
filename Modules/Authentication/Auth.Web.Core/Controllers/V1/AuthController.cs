@@ -2,8 +2,6 @@
 using Auth.Application.Shared.Abstracts.Commands;
 using Auth.Application.Shared.Abstracts.Queries;
 using Auth.Application.Shared.DTOs.AppUsers.Inputs;
-using Auth.Application.Shared.DTOs.AppUsers.Outputs;
-using Auth.Application.Shared.Exceptions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -32,20 +30,12 @@ namespace Auth.Web.Core.Controllers.V1
         [AllowAnonymous]
         public async Task<IActionResult> Login([FromBody] InputLoginUserDto inputLoginUserDto, CancellationToken cancellationToken)
         {
-            try
+            var result = await _appUserQueryAppService.GetLoginUserByCredentialsAsync(inputLoginUserDto.Email, inputLoginUserDto.Password, cancellationToken);
+            if (result == null)
             {
-                var result = await _appUserQueryAppService.GetLoginUserByCredentialsAsync(inputLoginUserDto.Email, inputLoginUserDto.Password, cancellationToken);
-                if (result == null)
-                {
-                    return Problem(detail: "Invalid email address or password.", title: "Authentication failed", statusCode: StatusCodes.Status401Unauthorized);
-                }
-                return Ok(result);
-
+                return Problem(detail: "Invalid email address or password.", title: "Authentication failed", statusCode: StatusCodes.Status401Unauthorized);
             }
-            catch (ArgumentException ex)
-            {
-                return Problem(detail: ex.Message, title: "One or more validation error occurred", statusCode: StatusCodes.Status422UnprocessableEntity);
-            }
+            return Ok(result);
 
         }
 
@@ -53,25 +43,10 @@ namespace Auth.Web.Core.Controllers.V1
         [AllowAnonymous]
         public async Task<IActionResult> Register([FromBody] InputRegisterUserDto inputRegisterUserDto, CancellationToken cancellationToken)
         {
-            try
-            {
-                var registerResult = await _appUserCommandAppService.Register(inputRegisterUserDto, cancellationToken);
-                if (registerResult == null) return Problem(detail: "User could not be registered", statusCode: StatusCodes.Status500InternalServerError);
+            var registerResult = await _appUserCommandAppService.Register(inputRegisterUserDto, cancellationToken);
+            if (registerResult == null) return Problem(detail: "User could not be registered", statusCode: StatusCodes.Status500InternalServerError);
 
-                return Ok(registerResult);
-            }
-            catch (UserAlreadyRegisteredException ex)
-            {
-                return Problem(detail: ex.Message, title: "Registration conflicted", statusCode: StatusCodes.Status409Conflict);
-            }
-            catch (InvalidOperationException ex)
-            {
-                return Problem(detail: ex.Message, statusCode: StatusCodes.Status500InternalServerError);
-            }
-            catch (ArgumentException ex)
-            {
-                return Problem(detail: ex.Message, title: "One or more validation error occurred", statusCode: StatusCodes.Status422UnprocessableEntity);
-            }
+            return Ok(registerResult);
         }
     }
 }

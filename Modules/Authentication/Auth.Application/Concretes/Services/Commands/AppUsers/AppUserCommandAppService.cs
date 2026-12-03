@@ -6,7 +6,7 @@ using SharedKernel.Application.Utils.Validations;
 using Auth.Core.Entities;
 using SharedKernel.Security.Services.Passwords.Abstract;
 using Microsoft.EntityFrameworkCore;
-using Auth.Application.Shared.Exceptions;
+using SharedKernel.Application.Exceptions;
 
 namespace Auth.Application.Concretes.Services.Commands
 {
