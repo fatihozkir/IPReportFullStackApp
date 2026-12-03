@@ -12,6 +12,7 @@ import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatTableModule } from '@angular/material/table';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatIconModule } from '@angular/material/icon';
+import { MatPaginatorModule } from '@angular/material/paginator';
 
 const uiModules = [
   MatButtonModule,
@@ -26,7 +27,8 @@ const uiModules = [
   MatSnackBarModule,
   MatTableModule,
   MatToolbarModule,
-  MatIconModule
+  MatIconModule,
+  MatPaginatorModule
 ];
 
 @NgModule({

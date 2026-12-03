@@ -41,6 +41,8 @@ export class LoginPage {
             accessToken: result.accessToken,
             accessTokenExpiresAtUtc: result.accessTokenExpiresAtUtc
           });
+
+          localStorage.setItem('accessToken', result.accessToken);
           this._toasterService.success('Login successful');
           this._router.navigate(['/reports/create'])
         },

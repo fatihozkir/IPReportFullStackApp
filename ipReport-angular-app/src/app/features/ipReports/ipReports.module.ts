@@ -4,9 +4,10 @@ import { SharedModule } from '../../shared/modules/shared.module';
 import { SavedReportsPage } from './components/savedReports/savedReports';
 import { AppCoreModule } from '../../core/app.core.module';
 import { CreateReportPage } from './components/create/createReport';
+import { DetailReportPage } from './components/detail/detailReport';
 
 @NgModule({
-  declarations: [SavedReportsPage, CreateReportPage],
+  declarations: [SavedReportsPage, CreateReportPage, DetailReportPage],
   imports: [
     AppCoreModule,
     SharedModule,

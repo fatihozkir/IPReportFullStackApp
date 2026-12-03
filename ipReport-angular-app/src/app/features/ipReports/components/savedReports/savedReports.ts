@@ -1,4 +1,12 @@
-﻿import { Component } from '@angular/core';
+﻿import { Component, inject, OnInit } from '@angular/core';
+import { IPReportDataService } from '../../services/ipReport.data.service';
+import { DEFAULT_TAKE_COUNT } from '../../../../shared/consts/app.consts';
+import { IpReportStatics } from '../../statics/ipReport.statics';
+import { Observable, of, switchMap } from 'rxjs';
+import { OutputIPForensicsReportDto } from '../../models/ipReport.models';
+import { PageEvent } from '@angular/material/paginator';
+import { InputPaginationRequestDto, OutputPaginationResponseDto } from '../../../../core/models/pagination.models';
+
 
 @Component({
   selector: 'app-saved-reports-page',
@@ -6,7 +14,37 @@
   styleUrl: './savedReports.scss',
   standalone: false
 })
-export class SavedReportsPage {
+export class SavedReportsPage implements OnInit {
+  private readonly _ipReportDataService = inject(IPReportDataService);
+  protected readonly pageSize = DEFAULT_TAKE_COUNT;
+
+  public readonly gridColumns = IpReportStatics.GRID_COLUMNS;
+  public ipReports$: Observable<OutputPaginationResponseDto<OutputIPForensicsReportDto>> = of({
+    pageIndex: 1,
+    pageSize: DEFAULT_TAKE_COUNT,
+    totalCount: 0,
+    items: [],
+    totalPages: 0
+  });
+  public currentPageIndex = 0;
 
 
+  ngOnInit() {
+    this.getPaginatedReports({
+      pageIndex: this.currentPageIndex,
+      pageSize: this.pageSize
+    });
+  }
+
+  onPageChange($event: PageEvent) {
+    this.currentPageIndex = $event?.pageIndex;
+    this.getPaginatedReports({
+      pageIndex: $event?.pageIndex,
+      pageSize: $event?.pageSize
+    });
+  }
+
+  getPaginatedReports(inputPaginationRequestDto: InputPaginationRequestDto) {
+    this.ipReports$ = this._ipReportDataService.getPaginatedReports(inputPaginationRequestDto);
+  }
 }

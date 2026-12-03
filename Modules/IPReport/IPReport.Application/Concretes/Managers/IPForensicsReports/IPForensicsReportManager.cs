@@ -1,6 +1,8 @@
 ﻿using IPReport.Application.Abstracts.Managers.IPForensicsReports;
 using IPReport.Core.Entities.IPForensicsReports;
 using Microsoft.EntityFrameworkCore;
+using SharedKernel.Application.DTOs.Paginations.Input;
+using SharedKernel.Application.DTOs.Paginations.Outputs;
 using SharedKernel.Application.Managers.Concretes;
 using SharedKernel.Core.Repositories.Abstracts;
 
@@ -12,13 +14,23 @@ namespace IPReport.Application.Concretes.Managers.IPForensicsReports
         {
         }
 
-        public async Task<List<IPForensicsReport>> GetPaginatedListAsync(int skip = 0, int take = 20, CancellationToken cancellationToken = default)
+        public async Task<OutputPaginatedResultDto<IPForensicsReport>> GetPaginatedListAsync(InputPaginationRequestDto paginationRequestDto, CancellationToken cancellationToken = default)
         {
-            if (take <= 0) throw new ArgumentException($"{nameof(take)} cannot be lower than or equal to 0!");
-            if (skip < 0) throw new ArgumentException($"{nameof(skip)} cannot be lower than 0!");
+            if (paginationRequestDto.PageSize <= 0) throw new ArgumentException($"{nameof(paginationRequestDto.PageSize)} cannot be lower than or equal to 0!");
+            if (paginationRequestDto.PageIndex < 0) throw new ArgumentException($"{nameof(paginationRequestDto.PageIndex)} cannot be lower than 0!");
 
             var query = GetQuery();
-            var result = await query.OrderByDescending(x => x.CreatedDate).Skip(skip).Take(take).ToListAsync(cancellationToken);
+            var totalCount = await query.CountAsync();
+            var skip = paginationRequestDto.PageIndex == 0 ? 0 : paginationRequestDto.PageIndex * paginationRequestDto.PageSize;
+
+            var queryResult = await query.OrderByDescending(x => x.CreatedDate).Skip(skip).Take(paginationRequestDto.PageSize).ToListAsync(cancellationToken);
+            var result = new OutputPaginatedResultDto<IPForensicsReport>()
+            {
+                Items = queryResult,
+                PageSize = paginationRequestDto.PageSize,
+                PageIndex = paginationRequestDto.PageIndex,
+                TotalCount = totalCount
+            };
 
             return result;
         }

@@ -1,1 +1,121 @@
-﻿Saved Reports
+﻿<div class="page-container">
+  <header class="page-heading reports-heading">
+    <div>
+      <h1>Saved reports</h1>
+    </div>
+    <a mat-flat-button routerLink="/reports/new">Generate new report</a>
+  </header>
+
+  @if (ipReports$ | async; as ipReports) {
+    @if (ipReports.items.length) {
+      <mat-card appearance="outlined" class="reports-card">
+        <div class="table-scroll">
+          <table mat-table [dataSource]="ipReports.items">
+
+            <ng-container matColumnDef="ipAddress">
+              <th mat-header-cell *matHeaderCellDef>
+                IP Address
+              </th>
+              <td mat-cell *matCellDef="let report">
+                <mat-chip> {{ report.ipAddress }}</mat-chip>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="abuseConfidenceScore">
+              <th mat-header-cell *matHeaderCellDef>
+                Abuse Score
+              </th>
+              <td mat-cell *matCellDef="let report">
+                {{ report.abuseConfidenceScore | number }} / 100
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="totalReports">
+              <th mat-header-cell *matHeaderCellDef>
+                Total Reports
+              </th>
+              <td mat-cell *matCellDef="let report">
+                {{ report.totalReports | number }}
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="location">
+              <th mat-header-cell *matHeaderCellDef>
+                Location
+              </th>
+              <td mat-cell *matCellDef="let report">
+                <div class="location-info">
+                <span class="country">
+                  {{ report.country || 'Unknown' }}
+                </span>
+
+                  @if (report.city) {
+                    <span class="city">
+                    {{ report.city }}
+                  </span>
+                  }
+                </div>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="createdDate">
+              <th mat-header-cell *matHeaderCellDef>
+                Created Date
+              </th>
+              <td mat-cell *matCellDef="let report">
+                <div class="date-info">
+                <span>
+                  {{ report.createdDate | date: 'medium' }}
+                </span>
+
+                </div>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="actions">
+              <th mat-header-cell *matHeaderCellDef>
+                Actions
+              </th>
+              <td class="actions-cell" mat-cell *matCellDef="let report">
+                <a mat-stroked-button class="report-link" [routerLink]="['/reports/saved', report.id]">
+                  View details
+                  <mat-icon iconPositionEnd>
+                    chevron_right
+                  </mat-icon>
+                </a>
+              </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="gridColumns"></tr>
+
+            <tr mat-row *matRowDef="let row; columns: gridColumns"></tr>
+
+          </table>
+        </div>
+
+        <mat-paginator
+          [length]="ipReports.totalCount"
+          [pageSize]="pageSize"
+          [pageIndex]="currentPageIndex"
+          [pageSizeOptions]="[20, 50, 100]"
+          (page)="onPageChange($event)"
+          showFirstLastButtons
+          aria-label="Select page of saved reports"
+        />
+      </mat-card>
+    } @else {
+      <mat-card appearance="outlined" class="empty-list">
+        <mat-icon class="empty-icon">folder_open</mat-icon>
+
+        <h2>No saved reports yet</h2>
+
+        <p>Generate and save an IP report to see it here.</p>
+
+        <a mat-stroked-button routerLink="/reports/create">
+          <mat-icon>add</mat-icon>
+          Create first report
+        </a>
+      </mat-card>
+    }
+  }
+</div>
