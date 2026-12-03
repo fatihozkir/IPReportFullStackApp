@@ -1,1 +1,139 @@
-﻿Report Detail: {{ activatedRouteId$ | async }}
+﻿<div class="page-container">
+  <div class="report-header mb-m">
+    <a mat-button routerLink="/reports/saved">
+      <mat-icon>arrow_back</mat-icon>
+      Back to saved reports
+    </a>
+  </div>
+
+  @if (report$ | async; as report) {
+    <div class="card-container">
+      <mat-card appearance="outlined">
+        <mat-card-header>
+          <mat-icon matCardAvatar>public</mat-icon>
+          <mat-card-title>Geo Location Details</mat-card-title>
+          <mat-card-subtitle>
+            Report Creation Date: {{ report.createdDate | date:'medium' }}
+          </mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-divider/>
+
+        <mat-card-content>
+          <mat-list>
+            <mat-list-item>
+              <mat-icon matListItemIcon>travel_explore</mat-icon>
+              <span matListItemTitle>Continent</span>
+              <span matListItemLine>{{ report.continent ?? 'N/A' }}</span>
+            </mat-list-item>
+            <mat-divider/>
+
+            <mat-list-item>
+              <mat-icon matListItemIcon>flag</mat-icon>
+              <span matListItemTitle>Country</span>
+              <span matListItemLine>{{ report.country ?? 'N/A' }}</span>
+            </mat-list-item>
+            <mat-divider/>
+
+            <mat-list-item>
+              <mat-icon matListItemIcon>map</mat-icon>
+              <span matListItemTitle>Region</span>
+              <span matListItemLine>{{ report.region ?? 'N/A' }}</span>
+            </mat-list-item>
+            <mat-divider/>
+
+            <mat-list-item>
+              <mat-icon matListItemIcon>location_city</mat-icon>
+              <span matListItemTitle>City</span>
+              <span matListItemLine>{{ report.city ?? 'N/A' }}</span>
+            </mat-list-item>
+            <mat-divider/>
+
+            <mat-list-item>
+              <mat-icon matListItemIcon>smartphone</mat-icon>
+              <span matListItemTitle>Mobile</span>
+              <span matListItemLine>{{ report.isMobile ? 'Yes' : 'No' }}</span>
+            </mat-list-item>
+            <mat-divider/>
+
+            <mat-list-item>
+              <mat-icon matListItemIcon>vpn_lock</mat-icon>
+              <span matListItemTitle>Proxy</span>
+              <span matListItemLine>{{ report.isProxy ? 'Yes' : 'No' }}</span>
+            </mat-list-item>
+            <mat-divider/>
+
+            <mat-list-item>
+              <mat-icon matListItemIcon>dns</mat-icon>
+              <span matListItemTitle>Hosting</span>
+              <span matListItemLine>{{ report.isHosting ? 'Yes' : 'No' }}</span>
+            </mat-list-item>
+          </mat-list>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card appearance="outlined">
+        <mat-card-header>
+          <mat-icon matCardAvatar>gpp_maybe</mat-icon>
+          <mat-card-title>Abuse Report Details</mat-card-title>
+          <mat-card-subtitle>
+            Report Creation Date: {{ report.createdDate | date:'medium' }}
+          </mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-divider/>
+
+        <mat-card-content>
+          <mat-list>
+
+            <mat-list-item>
+              <mat-icon matListItemIcon>fingerprint</mat-icon>
+              <span matListItemTitle>IP Address</span>
+              <span matListItemLine>{{ report.ipAddress ?? 'N/A' }}</span>
+            </mat-list-item>
+            <mat-divider/>
+
+            <mat-list-item>
+              <mat-icon matListItemIcon>speed</mat-icon>
+              <span matListItemTitle>Abuse Confidence Score</span>
+              <span matListItemLine>{{ report.abuseConfidenceScore ?? 'N/A' }} / 100</span>
+            </mat-list-item>
+            <mat-divider/>
+
+            <mat-list-item>
+              <mat-icon matListItemIcon>warning</mat-icon>
+              <span matListItemTitle>Total Reports</span>
+              <span matListItemLine>{{ report.totalReports ?? 0 }}</span>
+            </mat-list-item>
+            <mat-divider/>
+
+            <mat-list-item>
+              <mat-icon matListItemIcon>schedule</mat-icon>
+              <span matListItemTitle>Last Reported At</span>
+              <span matListItemLine>{{ (report.lastReportedDate | date:'medium') ?? 'N/A' }}</span>
+            </mat-list-item>
+            <mat-divider/>
+
+            <mat-list-item>
+              <mat-icon matListItemIcon>security</mat-icon>
+              <span matListItemTitle>Tor</span>
+              <span matListItemLine>{{ report.isTor ? 'Yes' : 'No' }}</span>
+            </mat-list-item>
+          </mat-list>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  } @else {
+    <mat-card appearance="outlined" class="not-found-card">
+      <mat-card-header>
+        <mat-icon matCardAvatar>search_off</mat-icon>
+        <mat-card-title>Report not found</mat-card-title>
+        <mat-card-subtitle>The saved report may have been removed.</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-actions align="end">
+        <a mat-stroked-button routerLink="/reports/saved">View saved reports</a>
+      </mat-card-actions>
+    </mat-card>
+  }
+</div>
