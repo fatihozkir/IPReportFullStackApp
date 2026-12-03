@@ -2,6 +2,7 @@
 import { Router } from '@angular/router';
 import { AuthStateService } from '../../../features/auth/state/auth.state.service';
 import { AuthStateSelector } from '../../../features/auth/state/auth.state.selector';
+import { ToasterService } from '../../services/toaster.service';
 
 
 @Component({
@@ -11,14 +12,16 @@ import { AuthStateSelector } from '../../../features/auth/state/auth.state.selec
   standalone: false
 })
 export class AppLayout {
-  private readonly authStateService = inject(AuthStateService);
-  private readonly authStateSelector = inject(AuthStateSelector);
-  private readonly router = inject(Router);
+  private readonly _authStateService = inject(AuthStateService);
+  private readonly _authStateSelector = inject(AuthStateSelector);
+  private readonly _toasterService = inject(ToasterService);
+  private readonly _router = inject(Router);
 
-  public readonly user$ = this.authStateSelector.currentUser$;
+  public readonly user$ = this._authStateSelector.currentUser$;
 
   logout() {
-    this.authStateService.logout();
-    this.router.navigate(['/login']);
+    this._authStateService.logout();
+    this._toasterService.success('Logout successful');
+    this._router.navigate(['/login']);
   }
 }

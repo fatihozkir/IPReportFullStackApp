@@ -5,6 +5,7 @@ import { AuthDataService } from '../../services/auth.data.service';
 import { ToasterService } from '../../../../core/services/toaster.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
+import { finalize } from 'rxjs';
 
 @Component({
   selector: 'app-login-page',
@@ -20,10 +21,15 @@ export class LoginPage {
   private readonly _toasterService = inject(ToasterService);
   private readonly _router = inject(Router);
 
-  readonly form = this._formBuilder.nonNullable.group({
+  public readonly form = this._formBuilder.nonNullable.group({
     email: ['', [Validators.required, Validators.email]],
     password: ['', [Validators.required, Validators.minLength(6)]]
   });
+  public hidePassword = true;
+
+  togglePassword() {
+    this.hidePassword = !this.hidePassword;
+  }
 
   loginSubmit(): void {
     if (this.form.invalid) {
@@ -31,6 +37,7 @@ export class LoginPage {
       return;
     }
     const {email, password} = this.form.getRawValue();
+    this._toasterService.info('Logging in...');
     this._authDataService.login(email, password)
       .pipe(takeUntilDestroyed(this._destroyRef))
       .subscribe({
@@ -42,7 +49,6 @@ export class LoginPage {
             accessTokenExpiresAtUtc: result.accessTokenExpiresAtUtc
           });
 
-          localStorage.setItem('accessToken', result.accessToken);
           this._toasterService.success('Login successful');
           this._router.navigate(['/reports/create'])
         },

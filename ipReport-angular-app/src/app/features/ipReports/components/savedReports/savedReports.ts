@@ -2,7 +2,7 @@
 import { IPReportDataService } from '../../services/ipReport.data.service';
 import { DEFAULT_TAKE_COUNT } from '../../../../shared/consts/app.consts';
 import { IpReportStatics } from '../../statics/ipReport.statics';
-import { Observable, of, switchMap } from 'rxjs';
+import { finalize, Observable, of, switchMap } from 'rxjs';
 import { OutputIPForensicsReportDto } from '../../models/ipReport.models';
 import { PageEvent } from '@angular/material/paginator';
 import { InputPaginationRequestDto, OutputPaginationResponseDto } from '../../../../core/models/pagination.models';
@@ -27,7 +27,7 @@ export class SavedReportsPage implements OnInit {
     totalPages: 0
   });
   public currentPageIndex = 0;
-
+  public showSpinner = false;
 
   ngOnInit() {
     this.getPaginatedReports({
@@ -47,6 +47,7 @@ export class SavedReportsPage implements OnInit {
   }
 
   getPaginatedReports(inputPaginationRequestDto: InputPaginationRequestDto) {
-    this.ipReports$ = this._ipReportDataService.getPaginatedReports(inputPaginationRequestDto);
+    this.showSpinner = true;
+    this.ipReports$ = this._ipReportDataService.getPaginatedReports(inputPaginationRequestDto).pipe(finalize(() => this.showSpinner = false));
   }
 }

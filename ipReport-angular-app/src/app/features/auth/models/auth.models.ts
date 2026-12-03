@@ -4,9 +4,9 @@
 }
 
 export interface AuthState {
-  user: AuthUser | null;
-  accessToken: string | null;
-  accessTokenExpiresAtUtc: Date | null;
+  user?: AuthUser;
+  accessToken?: string;
+  accessTokenExpiresAtUtc?: Date;
 }
 
 export interface InputRegistrationDto {

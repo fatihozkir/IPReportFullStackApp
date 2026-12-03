@@ -1,5 +1,5 @@
 ﻿export class StringHelper {
-  static StringIsNullOrWhiteSpace(value: string): boolean {
+  static StringIsNullOrWhiteSpace(value?: string): boolean {
     return value === null || value === undefined || value.trim() === '';
   }
 

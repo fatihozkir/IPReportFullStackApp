@@ -117,5 +117,11 @@
         </a>
       </mat-card>
     }
+  } @else if (showSpinner) {
+    <div class="generation-state">
+      <mat-spinner diameter="36"/>
+      <span>Loading reports...</span>
+    </div>
   }
+
 </div>
