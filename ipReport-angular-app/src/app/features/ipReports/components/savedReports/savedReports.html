@@ -46,7 +46,7 @@
               <td mat-cell *matCellDef="let report">
                 <div class="location-info">
                 <span class="country">
-                  {{ report.country || 'Unknown' }}
+                  {{ report.country }}
                 </span>
 
                   @if (report.city) {
@@ -97,7 +97,7 @@
           [length]="ipReports.totalCount"
           [pageSize]="pageSize"
           [pageIndex]="currentPageIndex"
-          [pageSizeOptions]="[20, 50, 100]"
+          [pageSizeOptions]="[2, 20, 50]"
           (page)="onPageChange($event)"
           showFirstLastButtons
           aria-label="Select page of saved reports"

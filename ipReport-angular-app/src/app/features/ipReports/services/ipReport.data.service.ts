@@ -7,7 +7,7 @@ import { StringHelper } from '../../../shared/utils/string.helper';
 import { AuthStateService } from '../../auth/state/auth.state.service';
 import { InputPaginationRequestDto, OutputPaginationResponseDto } from '../../../core/models/pagination.models';
 
-@Injectable({providedIn: 'root'})
+@Injectable()
 export class IPReportDataService {
   private readonly _httpClient: HttpClient = inject(HttpClient);
   private readonly _authStateService = inject(AuthStateService);
@@ -35,7 +35,11 @@ export class IPReportDataService {
     if (inputGenerateIPForensicsReportDto.maxAgeInDays <= 0 || inputGenerateIPForensicsReportDto.maxAgeInDays > 365) return throwError(() => new Error('maxAgeInDays must be between 1 and 365 days'));
     if (!StringHelper.IsValidIPAddress(inputGenerateIPForensicsReportDto.ipAddress)) return throwError(() => new Error('Invalid IP address format'));
 
-    return this._httpClient.post<OutputIPForensicsReportDto>(IP_FORENSICS_API_ENDPOINTS.generateReport, inputGenerateIPForensicsReportDto)
+    return this._httpClient.post<OutputIPForensicsReportDto>(IP_FORENSICS_API_ENDPOINTS.generateReport, inputGenerateIPForensicsReportDto, {
+      headers: {
+        authorization: `Bearer ${localStorage.getItem('accessToken') || this._authStateService.getAuthState()?.accessToken}`
+      }
+    })
   }
 
 }

@@ -5,6 +5,7 @@ import { SavedReportsPage } from './components/savedReports/savedReports';
 import { AppCoreModule } from '../../core/app.core.module';
 import { CreateReportPage } from './components/create/createReport';
 import { DetailReportPage } from './components/detail/detailReport';
+import { IPReportDataService } from './services/ipReport.data.service';
 
 @NgModule({
   declarations: [SavedReportsPage, CreateReportPage, DetailReportPage],
@@ -12,7 +13,10 @@ import { DetailReportPage } from './components/detail/detailReport';
     AppCoreModule,
     SharedModule,
     IPReportsRoutingModule
-  ]
+  ],
+  providers: [
+    IPReportDataService
+  ],
 })
 export class IPReportsModule {
 }

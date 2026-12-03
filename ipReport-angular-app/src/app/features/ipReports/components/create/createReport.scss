@@ -1,41 +1,17 @@
-﻿.reports-heading {
+﻿.create-report-form {
   display: flex;
-  align-items: end;
-  justify-content: space-between;
+  flex-direction: column;
   gap: 16px;
 }
 
-.table-scroll {
-  overflow-x: auto;
-}
-
-table {
+.generator-card form button {
   width: 100%;
 }
 
-.report-link {
-  font-weight: 600;
-}
-
-.actions-cell {
-  text-align: right;
-}
-
-.empty-library {
+.generation-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
   padding: 32px 16px;
-  text-align: center;
-}
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-}
-
-@media (max-width: 650px) {
-  .reports-heading {
-    align-items: stretch;
-    flex-direction: column;
-  }
 }

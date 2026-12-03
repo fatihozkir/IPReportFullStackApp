@@ -16,9 +16,9 @@ import { InputPaginationRequestDto, OutputPaginationResponseDto } from '../../..
 })
 export class SavedReportsPage implements OnInit {
   private readonly _ipReportDataService = inject(IPReportDataService);
-  protected readonly pageSize = DEFAULT_TAKE_COUNT;
 
   public readonly gridColumns = IpReportStatics.GRID_COLUMNS;
+  public pageSize = DEFAULT_TAKE_COUNT;
   public ipReports$: Observable<OutputPaginationResponseDto<OutputIPForensicsReportDto>> = of({
     pageIndex: 1,
     pageSize: DEFAULT_TAKE_COUNT,
@@ -38,6 +38,8 @@ export class SavedReportsPage implements OnInit {
 
   onPageChange($event: PageEvent) {
     this.currentPageIndex = $event?.pageIndex;
+    this.pageSize = $event?.pageSize;
+
     this.getPaginatedReports({
       pageIndex: $event?.pageIndex,
       pageSize: $event?.pageSize
