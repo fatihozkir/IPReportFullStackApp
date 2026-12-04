@@ -20,10 +20,4 @@
 		<ProjectReference Include="..\SharedKernel.Security\SharedKernel.Security.csproj" />
 	</ItemGroup>
 
-
-
-	<ItemGroup>
-		<Folder Include="Middlewares\" />
-	</ItemGroup>
-
 </Project>

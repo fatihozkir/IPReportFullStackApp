@@ -1,0 +1,44 @@
+﻿.topbar {
+  height: auto;
+  min-height: 64px;
+  gap: 8px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #ddd;
+  background: white;
+}
+
+.brand {
+  color: inherit;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.primary-nav,
+.user-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.active-link {
+  background: #e8f0fe;
+}
+
+@media (max-width: 650px) {
+  .primary-nav {
+    order: 3;
+    width: 100%;
+  }
+
+  .primary-nav a {
+    flex: 1;
+  }
+
+  .user-name {
+    display: none;
+  }
+}

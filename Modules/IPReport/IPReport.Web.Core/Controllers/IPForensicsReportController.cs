@@ -4,7 +4,7 @@ using IPReport.Application.Shared.Abstracts.Queries.IPForensics;
 using IPReport.Application.Shared.DTOs.IPForensicsReports.Inputs;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using System.ComponentModel.DataAnnotations;
+using SharedKernel.Application.DTOs.Paginations.Input;
 
 namespace IPReport.Web.Core.Controllers
 {
@@ -32,16 +32,16 @@ namespace IPReport.Web.Core.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> GetPaginatedResults([FromQuery] InputGetPaginatedIPForensicsReportDto inputGetPaginatedIPForensicsReportDto, CancellationToken cancellationToken = default)
+        public async Task<IActionResult> GetPaginatedReports([FromQuery] InputPaginationRequestDto inputPaginationRequestDto, CancellationToken cancellationToken = default)
         {
-            var result = await _ipForensicsReportQueryAppService.GetPaginatedReportsAsync(inputGetPaginatedIPForensicsReportDto.Skip, inputGetPaginatedIPForensicsReportDto.Take, cancellationToken);
+            var result = await _ipForensicsReportQueryAppService.GetPaginatedReportsAsync(inputPaginationRequestDto, cancellationToken);
             return Ok(result);
         }
 
-        [HttpGet]
+        [HttpGet("{id:long}")]
         public async Task<IActionResult> GetReportById(long id, CancellationToken cancellationToken)
         {
-            if (id <= 0) return UnprocessableEntity($"{nameof(id)} cannot be lower than or equal to 0!");
+            if (id <= 0) return Problem(detail: $"{nameof(id)} cannot be lower than or equal to 0!", title: "One or more validation error occurred", statusCode: StatusCodes.Status422UnprocessableEntity);
 
             var result = await _ipForensicsReportQueryAppService.GetByIdAsync(id, cancellationToken);
             if (result == null) return NotFound();

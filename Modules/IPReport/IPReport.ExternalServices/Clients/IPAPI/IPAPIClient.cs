@@ -14,16 +14,18 @@ namespace IPReport.ExternalServices.Clients.IPAPI
 {
     internal sealed class IPAPIClient : IIPAPIClient
     {
+        private const string GENERIC_FAIL_MESSAGE = "IP API request failed";
+        private static readonly string[] QueryFields = ["status", "continent", "country", "regionName", "city", "mobile", "proxy", "hosting"];
+
         private readonly HttpClient _httpClient;
         private readonly ILogger<IPAPIClient> _logger;
         private readonly string _geoLocationQueryFields;
-        private const string GENERIC_FAIL_MESSAGE = "IP API request failed";
 
         public IPAPIClient(HttpClient httpClient, IOptions<IPAPIOption> options, ILogger<IPAPIClient> logger)
         {
             _httpClient = httpClient;
             _logger = logger;
-            _geoLocationQueryFields = string.Join(",", options?.Value?.QueryFields);
+            _geoLocationQueryFields = string.Join(",", QueryFields);
 
         }
         public async Task<OutputIPGeolocationResultDto?> GetGeoLocationAsync(string ipAddress, CancellationToken cancellationToken)

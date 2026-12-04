@@ -31,9 +31,17 @@ namespace SharedKernel.Application.Managers.Concretes
         public virtual async Task<TEntity> InsertAsync(TEntity entity, CancellationToken cancellationToken)
         {
             ArgumentNullException.ThrowIfNull(entity);
-            var result =  await _repositoryBase.InsertAsync(entity, cancellationToken);
+            var result = await _repositoryBase.InsertAsync(entity, cancellationToken);
             await _repositoryBase.SaveChangesAsync(cancellationToken);
             return result;
+        }
+
+        public virtual async Task<TEntity> UpdateAsync(TEntity entity, CancellationToken cancellationToken)
+        {
+            ArgumentNullException.ThrowIfNull(entity);
+            var updatedResult = _repositoryBase.Update(entity);
+            await _repositoryBase.SaveChangesAsync(cancellationToken);
+            return updatedResult;
         }
 
         public virtual async Task DeleteAsync(TKey id, CancellationToken cancellationToken)

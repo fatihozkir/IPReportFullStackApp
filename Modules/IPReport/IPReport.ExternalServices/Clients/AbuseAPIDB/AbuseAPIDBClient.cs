@@ -41,7 +41,7 @@ namespace IPReport.ExternalServices.Clients.AbuseAPIDB
             {
                 var contentResult = await response.Content.ReadFromJsonAsync<AbuseAPIDBReportResult>(new JsonSerializerOptions() { PropertyNameCaseInsensitive = true }, cancellationToken);
 
-                if (contentResult == null)
+                if (contentResult == null || contentResult.Data == null)
                 {
                     _logger.LogError($"External API Request failed: {apiRequestSource}. Status: {response.StatusCode}. Reponse Content is null");
                     throw new ExternalServiceException(GENERIC_FAIL_MESSAGE, apiRequestSource, response.StatusCode);

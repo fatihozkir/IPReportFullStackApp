@@ -1,16 +1,22 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { TestPage } from './test-page/test-page';
 
 const routes: Routes = [
+  {path: '', pathMatch: 'full', redirectTo: 'reports/create'},
   {
     path: '',
-    component: TestPage,
-  }
+    loadChildren: () => import('./features/auth/auth.module').then(module => module.AuthModule)
+  },
+  {
+    path: 'reports',
+    loadChildren: () => import('./features/ipReports/ipReports.module').then(module => module.IPReportsModule)
+  },
+  {path: '**', redirectTo: 'reports/create'}
 ];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule]
 })
-export class AppRoutingModule { }
+export class AppRoutingModule {
+}

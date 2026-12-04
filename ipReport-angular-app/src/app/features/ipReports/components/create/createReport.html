@@ -1,0 +1,48 @@
+﻿<div class="page-container">
+  <header class="page-heading">
+    <h1>Generate IP report</h1>
+  </header>
+
+  <section class="create-report-form">
+    <mat-card class="generator-card" appearance="outlined">
+      <mat-card-header class="mb-m">
+        <mat-card-title>Report details</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <form [formGroup]="form" (ngSubmit)="submitGenerateReport()">
+          <mat-form-field appearance="outline" class="full-width mb-m">
+            <mat-label>Max Age in Days</mat-label>
+            <input [min]="1" [max]="365" matInput type="number" formControlName="maxAgeInDays" placeholder="e.g. 90"/>
+            @if (form.controls.maxAgeInDays.hasError('required')) {
+              <mat-error>Max Age in Days value is required.</mat-error>
+            } @else if (form.controls.maxAgeInDays.hasError('min') || form.controls.maxAgeInDays.hasError('max')) {
+              <mat-error>Enter a number between 1 and 365.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width mb-m">
+            <mat-label>IPv4 address</mat-label>
+            <input matInput formControlName="ipAddress" inputmode="decimal" placeholder="8.8.8.8"/>
+            <mat-hint class="mb-m">Example: 8.8.8.8</mat-hint>
+            @if (form.controls.ipAddress.touched && form.controls.ipAddress.invalid) {
+              <mat-error>Enter a valid IPv4 address.</mat-error>
+            }
+          </mat-form-field>
+
+          <button mat-flat-button type="submit" [disabled]="(generating$ | async) === true || form.invalid">
+            Generate report
+          </button>
+        </form>
+      </mat-card-content>
+    </mat-card>
+
+    @if (generating$ | async) {
+      <mat-card class="result-card" appearance="outlined">
+        <div class="generation-state">
+          <mat-spinner diameter="36"/>
+          <span>Generating report...</span>
+        </div>
+      </mat-card>
+    }
+  </section>
+</div>

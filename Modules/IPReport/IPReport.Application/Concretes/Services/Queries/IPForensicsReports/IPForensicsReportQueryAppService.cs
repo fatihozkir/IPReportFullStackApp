@@ -1,6 +1,8 @@
 ﻿using IPReport.Application.Abstracts.Managers.IPForensicsReports;
 using IPReport.Application.Shared.Abstracts.Queries.IPForensics;
 using IPReport.Application.Shared.DTOs.IPForensicsReports.Outputs;
+using SharedKernel.Application.DTOs.Paginations.Input;
+using SharedKernel.Application.DTOs.Paginations.Outputs;
 using SharedKernel.Security.Services.Data.Abstract;
 using System.Text.Json;
 
@@ -28,18 +30,18 @@ namespace IPReport.Application.Concretes.Services.Queries.IPForensicsReports
             var mappedResult = JsonSerializer.Deserialize<OutputIPForensicsReportDto>(decryptedReport);
             if (mappedResult == null) return null;
 
+            mappedResult.Id = report.Id;
+            mappedResult.CreatedDate = report.CreatedDate;
+
             return mappedResult;
         }
 
-        public async Task<List<OutputIPForensicsReportDto>> GetPaginatedReportsAsync(int skip = 0, int take = 20, CancellationToken cancellationToken = default)
+        public async Task<OutputPaginatedResultDto<OutputIPForensicsReportDto>> GetPaginatedReportsAsync(InputPaginationRequestDto inputPaginationRequestDto, CancellationToken cancellationToken = default)
         {
-            if (take <= 0) throw new ArgumentException($"{nameof(take)} cannot be lower than or equal to 0!");
-            if (skip < 0) throw new ArgumentException($"{nameof(skip)} cannot be lower than 0!");
-
-            var reports = await _ipForensicsReportManager.GetPaginatedListAsync(skip, take, cancellationToken);
+            var reports = await _ipForensicsReportManager.GetPaginatedListAsync(inputPaginationRequestDto, cancellationToken);
 
             var decryptedList = new List<OutputIPForensicsReportDto>();
-            foreach (var item in reports)
+            foreach (var item in reports.Items)
             {
                 var decryptedResult = _dataSecurityService.Decrypt(item.EncryptedReport, item.EncryptionContextId.ToString());
                 var mappedResult = JsonSerializer.Deserialize<OutputIPForensicsReportDto>(decryptedResult);
@@ -51,7 +53,13 @@ namespace IPReport.Application.Concretes.Services.Queries.IPForensicsReports
                 decryptedList.Add(mappedResult);
             }
 
-            return decryptedList;
+            return new OutputPaginatedResultDto<OutputIPForensicsReportDto>
+            {
+                Items = decryptedList,
+                PageIndex = reports.PageIndex,
+                PageSize = reports.PageSize,
+                TotalCount = reports.TotalCount,
+            };
 
         }
     }

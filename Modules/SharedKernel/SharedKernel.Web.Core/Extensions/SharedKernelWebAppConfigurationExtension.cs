@@ -11,6 +11,8 @@ namespace SharedKernel.Web.Core.Extensions
         {
             public WebApplication SharedKernelConfigureWebAPI()
             {
+                app.UseExceptionHandler();
+
                 if (app.Environment.IsDevelopment())
                 {
                     app.MapOpenApi().WithDocumentPerVersion().AllowAnonymous();

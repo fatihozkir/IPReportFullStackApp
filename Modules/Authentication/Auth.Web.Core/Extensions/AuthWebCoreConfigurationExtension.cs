@@ -63,10 +63,6 @@ namespace Auth.Web.Core.Extensions
                 services.AddScoped<IAppUserCommandAppService, AppUserCommandAppService>();
                 return services;
             }
-
-
-
-
         }
     }
 

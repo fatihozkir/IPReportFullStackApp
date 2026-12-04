@@ -3,8 +3,8 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using SharedKernel.Security.Options.Security;
-using SharedKernel.Security.Services.AccessTokens.Abstracts;
-using SharedKernel.Security.Services.AccessTokens.Concretes;
+using SharedKernel.Security.Services.Tokens.Abstracts;
+using SharedKernel.Security.Services.Tokens.Concretes;
 using SharedKernel.Security.Services.Data.Abstract;
 using SharedKernel.Security.Services.Data.Concretes;
 using SharedKernel.Security.Services.Passwords.Abstract;
@@ -20,6 +20,7 @@ namespace SharedKernel.Security.Extensions
             public IServiceCollection AddSharedKernelSecurityConfigurations(IConfiguration configuration)
             {
                 services.AddJwtSecurityConfig(configuration);
+                services.AddRefreshTokenConfig(configuration);
                 services.AddDataSecurityConfig(configuration);
                 services.AddSharedKernelSecurityServicDependencies();
                 return services;
@@ -27,7 +28,7 @@ namespace SharedKernel.Security.Extensions
 
             private IServiceCollection AddSharedKernelSecurityServicDependencies()
             {
-                services.TryAddSingleton<IAccessTokenService, AccessTokenService>();
+                services.TryAddSingleton<ITokenService, TokenService>();
                 services.TryAddTransient<IDataSecurityService, DataSecurityService>();
 
                 services.TryAddTransient(typeof(IPasswordHasher<>), typeof(PasswordHasher<>));
@@ -54,6 +55,16 @@ namespace SharedKernel.Security.Extensions
                     .Validate(option => option.AccessTokenLifetimeInMinutes > 0, "Access token lifetime must be greater than zero.")
                     .ValidateOnStart();
 
+
+                return services;
+            }
+
+            private IServiceCollection AddRefreshTokenConfig(IConfiguration configuration)
+            {
+                services.AddOptions<RefreshTokenSecurityOption>()
+                    .Bind(configuration.GetRequiredSection(RefreshTokenSecurityOption.SectionName))
+                    .Validate(option => option.LifetimeInDays > 0, "Refresh token lifetime must be greater than zero.")
+                    .ValidateOnStart();
 
                 return services;
             }

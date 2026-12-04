@@ -2,12 +2,10 @@
 using Auth.Application.Shared.Abstracts.Commands;
 using Auth.Application.Shared.Abstracts.Queries;
 using Auth.Application.Shared.DTOs.AppUsers.Inputs;
-using Auth.Application.Shared.DTOs.AppUsers.Outputs;
-using Auth.Application.Shared.Exceptions;
+using Auth.Application.Shared.DTOs.AppUsers.Outputs.Delegates;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using SharedKernel.Application.Security.Users;
 
 namespace Auth.Web.Core.Controllers.V1
 {
@@ -16,41 +14,41 @@ namespace Auth.Web.Core.Controllers.V1
     [Route("api/v{version:apiVersion}/[controller]/[action]")]
     public class AuthController : ControllerBase
     {
+        private const string REFRESH_TOKEN_KEY = "refreshToken";
+        private const string COOKIE_PATH = "/api/v1/Auth";
+
         private readonly IAppUserQueryAppService _appUserQueryAppService;
         private readonly IAppUserCommandAppService _appUserCommandAppService;
-        private readonly ICurrentUser _currentUser;
+       
 
-
-        public AuthController(IAppUserQueryAppService appUserQueryAppService, IAppUserCommandAppService appUserCommandAppService, ICurrentUser currentUser)
+        public AuthController(IAppUserQueryAppService appUserQueryAppService, IAppUserCommandAppService appUserCommandAppService)
         {
             _appUserQueryAppService = appUserQueryAppService;
             _appUserCommandAppService = appUserCommandAppService;
-            _currentUser = currentUser;
         }
 
         [HttpPost]
         [AllowAnonymous]
         public async Task<IActionResult> Login([FromBody] InputLoginUserDto inputLoginUserDto, CancellationToken cancellationToken)
         {
-            try
-            {
-                var result = await _appUserQueryAppService.GetLoginUserByCredentialsAsync(inputLoginUserDto.Email, inputLoginUserDto.Password, cancellationToken);
-                if (result == null)
-                {
-                    return Unauthorized(new ProblemDetails
-                    {
-                        Status = StatusCodes.Status401Unauthorized,
-                        Title = "Authentication failed",
-                        Detail = "Invalid email address or password."
-                    });
-                }
-                return Ok(result);
+            var user = await _appUserQueryAppService.GetLoginUserByCredentialsAsync(inputLoginUserDto.Email, inputLoginUserDto.Password, cancellationToken);
 
-            }
-            catch (ArgumentException ex)
+            if (user == null) return Problem(detail: "Invalid email address or password.", title: "Authentication failed", statusCode: StatusCodes.Status401Unauthorized);
+
+            var authorizedUser = await _appUserCommandAppService.CreateAuthenticationSessionAsync(user.Id, cancellationToken);
+
+            Response.Cookies.Append(REFRESH_TOKEN_KEY, authorizedUser.RefreshToken, new CookieOptions
             {
-                return UnprocessableEntity(ex.Message);
-            }
+                HttpOnly = true,
+                Secure = true,
+                SameSite = SameSiteMode.Strict,
+                Expires = authorizedUser.RefreshTokenExpiresAtUtc,
+                Path = COOKIE_PATH
+            });
+
+            var response = new LoginResultDto(authorizedUser.User.Id, authorizedUser.User.FirstName, authorizedUser.User.LastName, authorizedUser.AccessToken, authorizedUser.AccessTokenExpiresAtUtc);
+
+            return Ok(response);
 
         }
 
@@ -58,30 +56,63 @@ namespace Auth.Web.Core.Controllers.V1
         [AllowAnonymous]
         public async Task<IActionResult> Register([FromBody] InputRegisterUserDto inputRegisterUserDto, CancellationToken cancellationToken)
         {
-            try
-            {
-                var registerResult = await _appUserCommandAppService.Register(inputRegisterUserDto, cancellationToken);
-                if (registerResult == null) return Problem(detail: "User could not be registered", statusCode: StatusCodes.Status500InternalServerError);
+            var registerResult = await _appUserCommandAppService.Register(inputRegisterUserDto, cancellationToken);
+            if (registerResult == null) return Problem(detail: "User could not be registered", statusCode: StatusCodes.Status500InternalServerError);
 
-                return Ok(registerResult);
-            }
-            catch (UserAlreadyRegisteredException ex)
+            return Ok(registerResult);
+        }
+
+        [HttpPost]
+        [AllowAnonymous]
+        public async Task<IActionResult> Logout(CancellationToken cancellationToken)
+        {
+            Request.Cookies.TryGetValue(REFRESH_TOKEN_KEY, out var refreshToken);
+
+            await _appUserCommandAppService.RevokeAuthenticationSessionAsync(refreshToken, cancellationToken);
+
+            Response.Cookies.Delete(REFRESH_TOKEN_KEY, new CookieOptions
             {
-                return Conflict(new ProblemDetails
+                Path = COOKIE_PATH,
+                Secure = true,
+                HttpOnly = true,
+                SameSite = SameSiteMode.Strict
+            });
+
+            return NoContent();
+        }
+
+        [HttpPost]
+        [AllowAnonymous]
+        public async Task<IActionResult> Refresh(CancellationToken cancellationToken)
+        {
+            if (!Request.Cookies.TryGetValue(REFRESH_TOKEN_KEY, out var refreshToken) || string.IsNullOrWhiteSpace(refreshToken)) return Unauthorized();
+
+            var result = await _appUserCommandAppService.RefreshAuthenticationSessionAsync(refreshToken, cancellationToken);
+
+            if (result == null)
+            {
+                Response.Cookies.Delete(REFRESH_TOKEN_KEY, new CookieOptions
                 {
-                    Status = StatusCodes.Status409Conflict,
-                    Title = "Registration conflicted",
-                    Detail = ex.Message
+                    Path = COOKIE_PATH,
+                    Secure = true,
+                    HttpOnly = true,
+                    SameSite = SameSiteMode.Strict
                 });
+
+                return Unauthorized();
             }
-            catch (InvalidOperationException ex)
+
+            Response.Cookies.Append(REFRESH_TOKEN_KEY, result.RefreshToken, new CookieOptions
             {
-                return Problem(detail: ex.Message, statusCode: StatusCodes.Status500InternalServerError);
-            }
-            catch (ArgumentException ex)
-            {
-                return UnprocessableEntity(new { message = ex.Message });
-            }
+                HttpOnly = true,
+                Secure = true,
+                SameSite = SameSiteMode.Strict,
+                Expires = result.RefreshTokenExpiresAtUtc,
+                Path = COOKIE_PATH
+            });
+
+            var response = new LoginResultDto(result.User.Id, result.User.FirstName, result.User.LastName, result.AccessToken, result.AccessTokenExpiresAtUtc);
+            return Ok(response);
         }
     }
 }

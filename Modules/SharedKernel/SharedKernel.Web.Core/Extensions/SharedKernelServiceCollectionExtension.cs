@@ -13,6 +13,7 @@ using Scalar.AspNetCore;
 using SharedKernel.Application.Security.Users;
 using SharedKernel.Security.Extensions;
 using SharedKernel.Security.Options.Security;
+using SharedKernel.Web.Core.ExceptionHandling;
 using SharedKernel.Web.Core.Security.Users;
 using System.Text;
 
@@ -24,6 +25,9 @@ namespace SharedKernel.Web.Core.Extensions
         {
             public IServiceCollection AddSharedKernelWebCoreConfigurations(IConfiguration configuration)
             {
+                services.AddProblemDetails();
+                services.AddExceptionHandler<GlobalExceptionHandler>();
+
                 services.ConfigureValidationErrorResultHandling();
                 services.AddSharedKernelApiVersioning();
                 services.AddSharedKernelSecurityConfigurations(configuration);

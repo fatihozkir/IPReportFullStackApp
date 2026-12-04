@@ -1,12 +1,13 @@
-﻿using Auth.Application.Shared.Abstracts.Commands;
-using Auth.Application.Abstracts.Managers;
+﻿using Auth.Application.Abstracts.Managers;
+using Auth.Application.Shared.Abstracts.Commands;
 using Auth.Application.Shared.DTOs.AppUsers.Inputs;
 using Auth.Application.Shared.DTOs.AppUsers.Outputs;
-using SharedKernel.Application.Utils.Validations;
 using Auth.Core.Entities;
-using SharedKernel.Security.Services.Passwords.Abstract;
 using Microsoft.EntityFrameworkCore;
-using Auth.Application.Shared.Exceptions;
+using SharedKernel.Application.Exceptions;
+using SharedKernel.Application.Utils.Validations;
+using SharedKernel.Security.Services.Passwords.Abstract;
+using SharedKernel.Security.Services.Tokens.Abstracts;
 
 namespace Auth.Application.Concretes.Services.Commands
 {
@@ -14,11 +15,37 @@ namespace Auth.Application.Concretes.Services.Commands
     {
         private readonly IAppUserManager _appUserManager;
         private readonly IPasswordSecurityService<AppUser> _passwordSecurityService;
+        private readonly ITokenService _tokenService;
 
-        public AppUserCommandAppService(IAppUserManager appUserManager, IPasswordSecurityService<AppUser> passwordSecurityService)
+        public AppUserCommandAppService(IAppUserManager appUserManager, IPasswordSecurityService<AppUser> passwordSecurityService, ITokenService tokenService)
         {
             _appUserManager = appUserManager;
             _passwordSecurityService = passwordSecurityService;
+            _tokenService = tokenService;
+        }
+
+        public async Task<OutputAuthorizedUserDto> CreateAuthenticationSessionAsync(long userId, CancellationToken cancellationToken)
+        {
+            if (userId <= 0) throw new ArgumentOutOfRangeException($"{nameof(userId)} could not be lower than or equal to 0!");
+
+            var user = await _appUserManager.GetByIdAsync(userId, cancellationToken);
+
+            if (user == null) throw new InvalidOperationException("User could not be found.");
+
+            return await GenerateAndSaveSessionAsync(user, cancellationToken);
+        }
+
+        public async Task<OutputAuthorizedUserDto?> RefreshAuthenticationSessionAsync(string refreshToken, CancellationToken cancellationToken)
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(refreshToken);
+
+            var refreshTokenHash = _tokenService.HashRefreshToken(refreshToken);
+
+            var user = await _appUserManager.GetByRefreshTokenHashAsync(refreshTokenHash, cancellationToken);
+            if (user == null || user.RefreshTokenExpiresAtUtc == null || user.RefreshTokenExpiresAtUtc <= DateTimeOffset.UtcNow) return null;
+
+            var result = await GenerateAndSaveSessionAsync(user, cancellationToken);
+            return result;
         }
 
         public async Task<OutputUserDto> Register(InputRegisterUserDto inputRegisterUserDto, CancellationToken cancellationToken)
@@ -26,7 +53,7 @@ namespace Auth.Application.Concretes.Services.Commands
             var email = inputRegisterUserDto.Email.Trim();
             var firstName = inputRegisterUserDto.FirstName.TrimStart().TrimEnd();
             var lastName = inputRegisterUserDto.LastName.Trim();
-            var password = inputRegisterUserDto.Password.Trim();
+            var password = inputRegisterUserDto.Password;
 
             if (!ValidationRules.IsValidEmail(email)) throw new ArgumentException($"{nameof(email)} is not a valid email address. Inputted email address:{email}");
             ArgumentException.ThrowIfNullOrWhiteSpace(firstName);
@@ -54,6 +81,37 @@ namespace Auth.Application.Concretes.Services.Commands
             var outputResult = new OutputUserDto(savedUser.Id, savedUser.FirstName, savedUser.LastName, savedUser.Email);
             return outputResult;
 
+        }
+
+        public async Task RevokeAuthenticationSessionAsync(string? refreshToken, CancellationToken cancellationToken)
+        {
+            if (string.IsNullOrWhiteSpace(refreshToken)) return;
+
+            var refreshTokenHash = _tokenService.HashRefreshToken(refreshToken);
+            var user = await _appUserManager.GetByRefreshTokenHashAsync(refreshTokenHash, cancellationToken);
+
+            if (user == null) return;
+
+            user.RefreshTokenHash = null;
+            user.RefreshTokenExpiresAtUtc = null;
+
+            await _appUserManager.UpdateAsync(user, cancellationToken);
+        }
+
+        private async Task<OutputAuthorizedUserDto> GenerateAndSaveSessionAsync(AppUser user, CancellationToken cancellationToken)
+        {
+            var accessToken = _tokenService.GenerateAccessToken(user.Id.ToString(), user.Email);
+
+            var refreshToken = _tokenService.GenerateRefreshToken();
+
+            user.RefreshTokenHash = refreshToken.TokenHash;
+            user.RefreshTokenExpiresAtUtc = refreshToken.ExpiresAtUtc;
+
+            await _appUserManager.UpdateAsync(user, cancellationToken);
+
+            var outputUser = new OutputUserDto(user.Id, user.FirstName, user.LastName, user.Email);
+
+            return new OutputAuthorizedUserDto(outputUser, accessToken.Token, accessToken.ExpiresAtUtc, refreshToken.Token, refreshToken.ExpiresAtUtc);
         }
     }
 }
