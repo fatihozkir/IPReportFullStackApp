@@ -6,6 +6,8 @@
         Task<List<TEntity>> GetAllAsync(CancellationToken cancellationToken);
         Task<TEntity?> GetByIdAsync(TKey id, CancellationToken cancellationToken);
         Task<TEntity> InsertAsync(TEntity entity, CancellationToken cancellationToken);
+        Task<TEntity> UpdateAsync(TEntity entity, CancellationToken cancellationToken);
         Task DeleteAsync(TKey id, CancellationToken cancellationToken);
+
     }
 }

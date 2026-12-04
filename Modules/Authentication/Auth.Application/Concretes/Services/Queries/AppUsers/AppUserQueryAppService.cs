@@ -1,11 +1,11 @@
 ﻿using Auth.Application.Abstracts.Managers;
 using Auth.Application.Shared.Abstracts.Queries;
 using Auth.Application.Shared.DTOs.AppUsers.Outputs;
+using Auth.Application.Shared.DTOs.AppUsers.Outputs.Delegates;
 using Auth.Core.Entities;
 using SharedKernel.Application.Utils.Validations;
-using SharedKernel.Security.Services.AccessTokens.Abstracts;
 using SharedKernel.Security.Services.Passwords.Abstract;
-using System.Globalization;
+using SharedKernel.Security.Services.Tokens.Abstracts;
 
 namespace Auth.Application.Concretes.Services.Queries
 {
@@ -13,13 +13,13 @@ namespace Auth.Application.Concretes.Services.Queries
     {
         private readonly IAppUserManager _appUserManager;
         private readonly IPasswordSecurityService<AppUser> _passwordSecurityService;
-        private readonly IAccessTokenService _accessTokenService;
+        private readonly ITokenService _tokenService;
 
-        public AppUserQueryAppService(IAppUserManager appUserManager, IPasswordSecurityService<AppUser> passwordSecurityService, IAccessTokenService accessTokenService)
+        public AppUserQueryAppService(IAppUserManager appUserManager, IPasswordSecurityService<AppUser> passwordSecurityService, ITokenService tokenService)
         {
             _appUserManager = appUserManager;
             _passwordSecurityService = passwordSecurityService;
-            _accessTokenService = accessTokenService;
+            _tokenService = tokenService;
         }
         public async Task<OutputLoginResultDto?> GetLoginUserByCredentialsAsync(string email, string password, CancellationToken cancellationToken)
         {
@@ -32,9 +32,15 @@ namespace Auth.Application.Concretes.Services.Queries
             var isPasswordVerified = _passwordSecurityService.VerifyHashedPassword(appUser, appUser.PasswordHash, password);
             if (!isPasswordVerified) return null;
 
-            var accessToken = _accessTokenService.Generate(appUser.Id.ToString(), appUser.Email);
+            var accessToken = _tokenService.GenerateAccessToken(appUser.Id.ToString(), appUser.Email);
+            var refreshToken = _tokenService.GenerateRefreshToken();
 
-            var dtoResult = new OutputLoginResultDto(appUser.Id, appUser.FirstName, appUser.LastName, accessToken.Token, accessToken.ExpiresAtUtc);
+            appUser.RefreshTokenHash = refreshToken.TokenHash;
+            appUser.RefreshTokenExpiresAtUtc = refreshToken.ExpiresAtUtc;
+            await _appUserManager.UpdateAsync(appUser, cancellationToken);
+
+            var loginResult = new LoginResultDto(appUser.Id, appUser.FirstName, appUser.LastName, accessToken.Token, accessToken.ExpiresAtUtc);
+            var dtoResult = new OutputLoginResultDto(loginResult, refreshToken.Token, refreshToken.ExpiresAtUtc);
             return dtoResult;
         }
 

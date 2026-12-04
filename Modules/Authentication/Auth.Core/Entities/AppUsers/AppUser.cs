@@ -39,5 +39,12 @@ namespace Auth.Core.Entities
         [MaxLength(500)]
         public string PasswordHash { get; set; }
 
+        /// <summary>
+        /// Stores the refresh token data
+        /// </summary>
+        [MaxLength(64)]
+        public string? RefreshTokenHash { get; set; }
+        public DateTimeOffset? RefreshTokenExpiresAtUtc { get; set; }
+
     }
 }

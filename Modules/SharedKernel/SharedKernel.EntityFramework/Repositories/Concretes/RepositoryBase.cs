@@ -38,6 +38,12 @@ namespace SharedKernel.EntityFramework.Repositories.Concretes
             return entity;
         }
 
+        public TEntity Update(TEntity entity)
+        {
+            ArgumentNullException.ThrowIfNull(entity);
+            return _dbSet.Update(entity).Entity;
+        }
+
         public async Task DeleteAsync(TKey id, CancellationToken cancellationToken)
         {
             var entity = await _dbSet.FindAsync([id],cancellationToken);

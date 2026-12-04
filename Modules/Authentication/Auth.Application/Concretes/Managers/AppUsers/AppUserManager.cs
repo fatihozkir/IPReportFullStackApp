@@ -18,5 +18,12 @@ namespace Auth.Application.Concretes.Managers
             var result = await query.FirstOrDefaultAsync(x => x.Email == email, cancellationToken);
             return result;
         }
+
+        public async Task<AppUser?> GetByRefreshTokenHashAsync(string refreshTokenHash, CancellationToken cancellationToken)
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(refreshTokenHash);
+
+            return await GetQuery().FirstOrDefaultAsync(x => x.RefreshTokenHash == refreshTokenHash, cancellationToken);
+        }
     }
 }

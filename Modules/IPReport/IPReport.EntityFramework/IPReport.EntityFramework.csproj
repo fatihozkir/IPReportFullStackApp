@@ -15,7 +15,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Authentication\Auth.Application.Shared\Auth.Application.Shared.csproj" />
+    <ProjectReference Include="..\..\SharedKernel\SharedKernel.Application\SharedKernel.Application.csproj" />
     <ProjectReference Include="..\..\SharedKernel\SharedKernel.EntityFramework\SharedKernel.EntityFramework.csproj" />
     <ProjectReference Include="..\IPReport.Core\IPReport.Core.csproj" />
   </ItemGroup>

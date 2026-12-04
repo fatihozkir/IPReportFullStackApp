@@ -16,14 +16,11 @@ namespace Auth.Web.Core.Controllers.V1
     {
         private readonly IAppUserQueryAppService _appUserQueryAppService;
         private readonly IAppUserCommandAppService _appUserCommandAppService;
-        private readonly ICurrentUser _currentUser;
-
 
         public AuthController(IAppUserQueryAppService appUserQueryAppService, IAppUserCommandAppService appUserCommandAppService, ICurrentUser currentUser)
         {
             _appUserQueryAppService = appUserQueryAppService;
             _appUserCommandAppService = appUserCommandAppService;
-            _currentUser = currentUser;
         }
 
         [HttpPost]
@@ -35,7 +32,16 @@ namespace Auth.Web.Core.Controllers.V1
             {
                 return Problem(detail: "Invalid email address or password.", title: "Authentication failed", statusCode: StatusCodes.Status401Unauthorized);
             }
-            return Ok(result);
+
+            Response.Cookies.Append("refreshToken", result.RefreshToken, new CookieOptions
+            {
+                HttpOnly = true,
+                Secure = true,
+                SameSite = SameSiteMode.Strict,
+                Expires = result.RefreshTokenExpiresAtUtc,
+                Path = "/api/v1/Auth"
+            });
+            return Ok(result.LoginResult);
 
         }
 

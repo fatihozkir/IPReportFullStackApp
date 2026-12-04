@@ -1,24 +1,29 @@
 ﻿using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;
-using SharedKernel.Security.DTOs.AccessTokens;
+using SharedKernel.Security.DTOs.Tokens;
 using SharedKernel.Security.Options.Security;
-using SharedKernel.Security.Services.AccessTokens.Abstracts;
+using SharedKernel.Security.Services.Tokens.Abstracts;
+using System.Security.Cryptography;
+using System.Text;
 
-namespace SharedKernel.Security.Services.AccessTokens.Concretes
+namespace SharedKernel.Security.Services.Tokens.Concretes
 {
-    internal sealed class AccessTokenService : IAccessTokenService
+    internal sealed class TokenService : ITokenService
     {
         private readonly JwtSecurityOption _jwtOptions;
+        private readonly RefreshTokenSecurityOption _refreshTokenOptions;
 
-        public AccessTokenService(IOptions<JwtSecurityOption> jwtOptions)
+        public TokenService(IOptions<JwtSecurityOption> jwtOptions, IOptions<RefreshTokenSecurityOption> refreshTokenOptions)
         {
             ArgumentNullException.ThrowIfNull(jwtOptions);
+            ArgumentNullException.ThrowIfNull(refreshTokenOptions);
 
             _jwtOptions = jwtOptions.Value;
+            _refreshTokenOptions = refreshTokenOptions.Value;
         }
 
-        public AccessTokenResult Generate(string subject, string email)
+        public AccessTokenResult GenerateAccessToken(string subject, string email)
         {
             ArgumentException.ThrowIfNullOrWhiteSpace(subject);
             ArgumentException.ThrowIfNullOrWhiteSpace(email);
@@ -56,6 +61,27 @@ namespace SharedKernel.Security.Services.AccessTokens.Concretes
             var token = tokenHandler.CreateToken(tokenDescriptor);
 
             return new AccessTokenResult(token, expiresAtUtc);
+        }
+
+        public RefreshTokenResult GenerateRefreshToken()
+        {
+            var randomBytes = RandomNumberGenerator.GetBytes(32);
+            var token = Base64UrlEncoder.Encode(randomBytes);
+
+            var tokenHash = HashRefreshToken(token);
+
+            var expiresAtUtc = DateTimeOffset.UtcNow.AddDays(_refreshTokenOptions.LifetimeInDays);
+
+            return new RefreshTokenResult(token, tokenHash, expiresAtUtc);
+        }
+
+        public string HashRefreshToken(string refreshToken)
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(refreshToken);
+
+            var hashBytes = SHA256.HashData(Encoding.UTF8.GetBytes(refreshToken));
+
+            return Convert.ToHexString(hashBytes);
         }
     }
 }

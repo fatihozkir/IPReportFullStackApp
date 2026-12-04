@@ -13,6 +13,7 @@ namespace SharedKernel.Core.Repositories.Abstracts
         Task DeleteAsync(TKey id, CancellationToken cancellationToken);
 
         Task<TEntity> InsertAsync(TEntity entity, CancellationToken cancellationToken);
+        TEntity Update(TEntity entity);
 
         Task<int> SaveChangesAsync(CancellationToken cancellationToken);
     }
