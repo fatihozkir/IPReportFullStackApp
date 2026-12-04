@@ -1,9 +1,12 @@
 ﻿using IPReport.Application.Abstracts.Managers.IPForensicsReports;
 using IPReport.Application.Shared.Abstracts.Queries.IPForensics;
 using IPReport.Application.Shared.DTOs.IPForensicsReports.Outputs;
+using IPReport.Core.Entities.IPForensicsReports;
+using Microsoft.Extensions.Logging;
 using SharedKernel.Application.DTOs.Paginations.Input;
 using SharedKernel.Application.DTOs.Paginations.Outputs;
 using SharedKernel.Security.Services.Data.Abstract;
+using System.Security.Cryptography;
 using System.Text.Json;
 
 namespace IPReport.Application.Concretes.Services.Queries.IPForensicsReports
@@ -12,11 +15,16 @@ namespace IPReport.Application.Concretes.Services.Queries.IPForensicsReports
     {
         private readonly IIPForensicsReportManager _ipForensicsReportManager;
         private readonly IDataSecurityService _dataSecurityService;
+        private readonly ILogger<IPForensicsReportQueryAppService> _logger;
 
-        public IPForensicsReportQueryAppService(IIPForensicsReportManager ipForensicsReportManager, IDataSecurityService dataSecurityService)
+        public IPForensicsReportQueryAppService(
+            IIPForensicsReportManager ipForensicsReportManager,
+            IDataSecurityService dataSecurityService,
+            ILogger<IPForensicsReportQueryAppService> logger)
         {
             _ipForensicsReportManager = ipForensicsReportManager;
             _dataSecurityService = dataSecurityService;
+            _logger = logger;
         }
 
         public async Task<OutputIPForensicsReportDto?> GetByIdAsync(long id, CancellationToken cancellationToken)
@@ -26,14 +34,23 @@ namespace IPReport.Application.Concretes.Services.Queries.IPForensicsReports
             var report = await _ipForensicsReportManager.GetByIdAsync(id, cancellationToken);
             if (report == null) return null;
 
-            var decryptedReport = _dataSecurityService.Decrypt(report.EncryptedReport, report.EncryptionContextId.ToString());
-            var mappedResult = JsonSerializer.Deserialize<OutputIPForensicsReportDto>(decryptedReport);
-            if (mappedResult == null) return null;
+            try
+            {
+                var decryptedReport = _dataSecurityService.Decrypt(report.EncryptedReport, report.EncryptionContextId.ToString());
+                var mappedResult = JsonSerializer.Deserialize<OutputIPForensicsReportDto>(decryptedReport);
+                if (mappedResult == null) return null;
 
-            mappedResult.Id = report.Id;
-            mappedResult.CreatedDate = report.CreatedDate;
+                mappedResult.Id = report.Id;
+                mappedResult.CreatedDate = report.CreatedDate;
 
-            return mappedResult;
+                return mappedResult;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogWarning(ex, "Report Id: {ReportId}'s encrypted payload is invalid.", id);
+                return null;
+            }
+            
         }
 
         public async Task<OutputPaginatedResultDto<OutputIPForensicsReportDto>> GetPaginatedReportsAsync(InputPaginationRequestDto inputPaginationRequestDto, CancellationToken cancellationToken = default)
@@ -43,14 +60,22 @@ namespace IPReport.Application.Concretes.Services.Queries.IPForensicsReports
             var decryptedList = new List<OutputIPForensicsReportDto>();
             foreach (var item in reports.Items)
             {
-                var decryptedResult = _dataSecurityService.Decrypt(item.EncryptedReport, item.EncryptionContextId.ToString());
-                var mappedResult = JsonSerializer.Deserialize<OutputIPForensicsReportDto>(decryptedResult);
-                if (mappedResult == null) continue;
+                try
+                {
+                    var decryptedResult = _dataSecurityService.Decrypt(item.EncryptedReport, item.EncryptionContextId.ToString());
+                    var mappedResult = JsonSerializer.Deserialize<OutputIPForensicsReportDto>(decryptedResult);
+                    if (mappedResult == null) continue;
 
-                mappedResult.Id = item.Id;
-                mappedResult.CreatedDate = item.CreatedDate;
+                    mappedResult.Id = item.Id;
+                    mappedResult.CreatedDate = item.CreatedDate;
 
-                decryptedList.Add(mappedResult);
+                    decryptedList.Add(mappedResult);
+                }
+                catch(Exception ex)
+                {
+                    _logger.LogWarning(ex, "Report Id: {ReportId}'s encrypted payload is invalid.", item.Id);
+                    continue;
+                }
             }
 
             return new OutputPaginatedResultDto<OutputIPForensicsReportDto>
@@ -62,5 +87,6 @@ namespace IPReport.Application.Concretes.Services.Queries.IPForensicsReports
             };
 
         }
+
     }
 }
