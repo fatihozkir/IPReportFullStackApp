@@ -21,7 +21,7 @@ namespace IPReport.Application.Concretes.Managers.IPForensicsReports
 
             var query = GetQuery();
             var totalCount = await query.CountAsync();
-            var skip = paginationRequestDto.PageIndex == 0 ? 0 : paginationRequestDto.PageIndex * paginationRequestDto.PageSize;
+            var skip = paginationRequestDto.PageIndex * paginationRequestDto.PageSize;
 
             var queryResult = await query.OrderByDescending(x => x.CreatedDate).Skip(skip).Take(paginationRequestDto.PageSize).ToListAsync(cancellationToken);
             var result = new OutputPaginatedResultDto<IPForensicsReport>()

@@ -50,9 +50,6 @@ export class RegistrationPage {
           if (!result) return;
           this._toasterService.success('User Registered successfully! Please login to continue from the login screen');
           this._router.navigate(['/login']);
-        },
-        error: (error) => {
-          this._toasterService.error(error.error?.detail || 'User Registration failed');
         }
       });
   }

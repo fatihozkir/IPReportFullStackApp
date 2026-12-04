@@ -10,6 +10,7 @@
         <mat-form-field appearance="outline" class="full-width mb-s">
           <mat-label>First name</mat-label>
           <input matInput formControlName="firstName" autocomplete="name"/>
+          <mat-hint>Minimum 2 characters</mat-hint>
           @if (form.controls.firstName.touched && form.controls.firstName.invalid) {
             <mat-error>Enter your first name.</mat-error>
           }
@@ -18,6 +19,7 @@
         <mat-form-field appearance="outline" class="full-width mb-s">
           <mat-label>Last name</mat-label>
           <input matInput formControlName="lastName" autocomplete="name"/>
+          <mat-hint>Minimum 2 characters</mat-hint>
           @if (form.controls.lastName.touched && form.controls.lastName.invalid) {
             <mat-error>Enter your last name.</mat-error>
           }

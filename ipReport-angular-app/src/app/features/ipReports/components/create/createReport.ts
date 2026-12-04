@@ -41,11 +41,6 @@ export class CreateReportPage {
           if (!result) return;
           this._toasterService.success(`IP Address: ${result.ipAddress}. Report generated successfully.`)
           this._router.navigate(['/reports/saved', result.id]);
-        },
-        error: (error) => {
-          this.generating$.next(false)
-          this._toasterService.error(error?.error?.detail || 'Failed to generate report')
-          console.error(error);
         }
       });
   }

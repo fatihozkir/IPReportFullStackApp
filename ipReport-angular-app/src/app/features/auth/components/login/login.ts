@@ -51,9 +51,6 @@ export class LoginPage {
 
           this._toasterService.success('Login successful');
           this._router.navigate(['/reports/create'])
-        },
-        error: (error) => {
-          this._toasterService.error(error.error?.detail || 'Login failed');
         }
       });
   }

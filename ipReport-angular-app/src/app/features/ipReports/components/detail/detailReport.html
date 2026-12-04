@@ -24,28 +24,28 @@
             <mat-list-item>
               <mat-icon matListItemIcon>travel_explore</mat-icon>
               <span matListItemTitle>Continent</span>
-              <span matListItemLine>{{ report.continent ?? 'N/A' }}</span>
+              <span matListItemLine>{{ report.continent || 'N/A' }}</span>
             </mat-list-item>
             <mat-divider/>
 
             <mat-list-item>
               <mat-icon matListItemIcon>flag</mat-icon>
               <span matListItemTitle>Country</span>
-              <span matListItemLine>{{ report.country ?? 'N/A' }}</span>
+              <span matListItemLine>{{ report.country || 'N/A' }}</span>
             </mat-list-item>
             <mat-divider/>
 
             <mat-list-item>
               <mat-icon matListItemIcon>map</mat-icon>
               <span matListItemTitle>Region</span>
-              <span matListItemLine>{{ report.region ?? 'N/A' }}</span>
+              <span matListItemLine>{{ report.region || 'N/A' }}</span>
             </mat-list-item>
             <mat-divider/>
 
             <mat-list-item>
               <mat-icon matListItemIcon>location_city</mat-icon>
               <span matListItemTitle>City</span>
-              <span matListItemLine>{{ report.city ?? 'N/A' }}</span>
+              <span matListItemLine>{{ report.city || 'N/A' }}</span>
             </mat-list-item>
             <mat-divider/>
 
@@ -89,28 +89,28 @@
             <mat-list-item>
               <mat-icon matListItemIcon>fingerprint</mat-icon>
               <span matListItemTitle>IP Address</span>
-              <span matListItemLine>{{ report.ipAddress ?? 'N/A' }}</span>
+              <span matListItemLine>{{ report.ipAddress || 'N/A' }}</span>
             </mat-list-item>
             <mat-divider/>
 
             <mat-list-item>
               <mat-icon matListItemIcon>speed</mat-icon>
               <span matListItemTitle>Abuse Confidence Score</span>
-              <span matListItemLine>{{ report.abuseConfidenceScore ?? 'N/A' }} / 100</span>
+              <span matListItemLine>{{ report.abuseConfidenceScore || 'N/A' }} / 100</span>
             </mat-list-item>
             <mat-divider/>
 
             <mat-list-item>
               <mat-icon matListItemIcon>warning</mat-icon>
               <span matListItemTitle>Total Reports</span>
-              <span matListItemLine>{{ report.totalReports ?? 0 }}</span>
+              <span matListItemLine>{{ report.totalReports || 0 }}</span>
             </mat-list-item>
             <mat-divider/>
 
             <mat-list-item>
               <mat-icon matListItemIcon>schedule</mat-icon>
               <span matListItemTitle>Last Reported At</span>
-              <span matListItemLine>{{ (report.lastReportedDate | date:'medium') ?? 'N/A' }}</span>
+              <span matListItemLine>{{ (report.lastReportedDate | date:'medium') || 'N/A' }}</span>
             </mat-list-item>
             <mat-divider/>
 

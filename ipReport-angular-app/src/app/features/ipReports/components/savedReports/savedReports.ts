@@ -20,7 +20,7 @@ export class SavedReportsPage implements OnInit {
   public readonly gridColumns = IpReportStatics.GRID_COLUMNS;
   public pageSize = DEFAULT_TAKE_COUNT;
   public ipReports$: Observable<OutputPaginationResponseDto<OutputIPForensicsReportDto>> = of({
-    pageIndex: 1,
+    pageIndex: 0,
     pageSize: DEFAULT_TAKE_COUNT,
     totalCount: 0,
     items: [],
