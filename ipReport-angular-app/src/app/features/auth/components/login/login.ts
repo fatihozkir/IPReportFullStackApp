@@ -2,10 +2,9 @@
 import { FormBuilder, Validators } from '@angular/forms';
 import { AuthStateService } from '../../state/auth.state.service';
 import { AuthDataService } from '../../services/auth.data.service';
-import { ToasterService } from '../../../../core/services/toaster.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
-import { finalize } from 'rxjs';
+import { ToasterService } from '../../../../core/services/toaster/toaster.service';
 
 @Component({
   selector: 'app-login-page',

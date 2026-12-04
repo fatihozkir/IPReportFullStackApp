@@ -13,6 +13,15 @@ table {
   width: 100%;
 }
 
+table th {
+  font-weight: bold;
+  text-align: center;
+}
+
+table td {
+  text-align: center;
+}
+
 .report-link {
   font-weight: 600;
 }

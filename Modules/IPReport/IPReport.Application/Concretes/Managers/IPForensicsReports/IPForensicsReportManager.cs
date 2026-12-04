@@ -19,7 +19,7 @@ namespace IPReport.Application.Concretes.Managers.IPForensicsReports
             if (paginationRequestDto.PageSize <= 0) throw new ArgumentException($"{nameof(paginationRequestDto.PageSize)} cannot be lower than or equal to 0!");
             if (paginationRequestDto.PageIndex < 0) throw new ArgumentException($"{nameof(paginationRequestDto.PageIndex)} cannot be lower than 0!");
 
-            var query = GetQuery();
+            var query = GetQuery().AsNoTracking();
             var totalCount = await query.CountAsync();
             var skip = paginationRequestDto.PageIndex * paginationRequestDto.PageSize;
 

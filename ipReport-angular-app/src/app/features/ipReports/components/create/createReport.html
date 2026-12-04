@@ -12,9 +12,9 @@
         <form [formGroup]="form" (ngSubmit)="submitGenerateReport()">
           <mat-form-field appearance="outline" class="full-width mb-m">
             <mat-label>Max Age in Days</mat-label>
-            <input matInput type="number" formControlName="maxAgeInDays" placeholder="e.g. 90"/>
+            <input [min]="1" [max]="365" matInput type="number" formControlName="maxAgeInDays" placeholder="e.g. 90"/>
             @if (form.controls.maxAgeInDays.hasError('required')) {
-              <mat-error>Value is required.</mat-error>
+              <mat-error>Max Age in Days value is required.</mat-error>
             } @else if (form.controls.maxAgeInDays.hasError('min') || form.controls.maxAgeInDays.hasError('max')) {
               <mat-error>Enter a number between 1 and 365.</mat-error>
             }

@@ -25,4 +25,12 @@ export class AuthDataService {
 
     return this._httpClient.post<OutputUserDto>(AUTH_API_ENDPOINTS.register, registerDto);
   }
+
+  refresh(): Observable<OutputLoginResultDto> {
+    return this._httpClient.post<OutputLoginResultDto>(AUTH_API_ENDPOINTS.refresh, {});
+  }
+
+  logout(): Observable<void> {
+    return this._httpClient.post<void>(AUTH_API_ENDPOINTS.logout, {});
+  }
 }

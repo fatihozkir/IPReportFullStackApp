@@ -1,8 +1,9 @@
 ﻿import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { AuthStateService } from '../../../features/auth/state/auth.state.service';
 import { AuthStateSelector } from '../../../features/auth/state/auth.state.selector';
-import { ToasterService } from '../../services/toaster.service';
+import { ToasterService } from '../../services/toaster/toaster.service';
+import { take } from 'rxjs';
+import { AuthSessionService } from '../../../features/auth/services/auth.session.service';
 
 
 @Component({
@@ -12,7 +13,7 @@ import { ToasterService } from '../../services/toaster.service';
   standalone: false
 })
 export class AppLayout {
-  private readonly _authStateService = inject(AuthStateService);
+  private readonly _authSessionService = inject(AuthSessionService);
   private readonly _authStateSelector = inject(AuthStateSelector);
   private readonly _toasterService = inject(ToasterService);
   private readonly _router = inject(Router);
@@ -20,8 +21,12 @@ export class AppLayout {
   public readonly user$ = this._authStateSelector.currentUser$;
 
   logout() {
-    this._authStateService.logout();
-    this._toasterService.success('Logout successful');
-    this._router.navigate(['/login']);
+    this._authSessionService.logout()
+      .pipe(take(1))
+      .subscribe(() => {
+        this._toasterService.success('Logout successful');
+        this._router.navigate(['/login']);
+      });
+
   }
 }

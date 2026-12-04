@@ -1,7 +1,6 @@
 ﻿import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import { AuthState } from '../models/auth.models';
-import { StringHelper } from '../../../shared/utils/string.helper';
 
 @Injectable({providedIn: 'root'})
 export class AuthStateService {
@@ -10,18 +9,9 @@ export class AuthStateService {
 
   setAuthState(authState: AuthState): void {
     this._authState$.next(authState);
-    if (!StringHelper.StringIsNullOrWhiteSpace(authState?.accessToken)) {
-      localStorage.setItem('accessToken', authState.accessToken ?? '');
-    }
-
-  }
-
-  getAuthState(): AuthState | undefined {
-    return this._authState$.value;
   }
 
   logout(): void {
     this._authState$.next(undefined);
-    localStorage.removeItem('accessToken');
   }
 }

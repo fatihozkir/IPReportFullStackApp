@@ -1,11 +1,10 @@
 ﻿import { Component, DestroyRef, inject } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { AuthStateService } from '../../state/auth.state.service';
 import { matchingPasswords } from '../../statics/auth.validators';
 import { AuthDataService } from '../../services/auth.data.service';
-import { ToasterService } from '../../../../core/services/toaster.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ToasterService } from '../../../../core/services/toaster/toaster.service';
 
 @Component({
   selector: 'app-registration-page',
