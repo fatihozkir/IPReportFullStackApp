@@ -9,10 +9,18 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace Auth.Web.Core.Extensions
 {
+    /// <summary>
+    /// IServiceCollection extension which registers the Authentication module dependencies
+    /// </summary>
     public static class AuthWebCoreConfigurationExtension
     {
         extension(IServiceCollection services)
         {
+            /// <summary>
+            /// Adds the Authentication database, repository, application service and controller dependencies
+            /// </summary>
+            /// <param name="connectionString"></param>
+            /// <returns>The configured service collection.</returns>
             public IServiceCollection AddAuthModuleDependencies(string connectionString)
             {
                 services.AddAuthDbConfig(connectionString);

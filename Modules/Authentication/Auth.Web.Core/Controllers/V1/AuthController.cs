@@ -9,6 +9,9 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Auth.Web.Core.Controllers.V1
 {
+    /// <summary>
+    /// API controller which exposes the Authentication module endpoints
+    /// </summary>
     [ApiController]
     [ApiVersion(1.0)]
     [Route("api/v{version:apiVersion}/[controller]/[action]")]
@@ -27,6 +30,12 @@ namespace Auth.Web.Core.Controllers.V1
             _appUserCommandAppService = appUserCommandAppService;
         }
 
+        /// <summary>
+        /// Authenticates the user and creates an authentication session
+        /// </summary>
+        /// <param name="inputLoginUserDto"></param>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
         [HttpPost]
         [AllowAnonymous]
         public async Task<IActionResult> Login([FromBody] InputLoginUserDto inputLoginUserDto, CancellationToken cancellationToken)
@@ -52,6 +61,12 @@ namespace Auth.Web.Core.Controllers.V1
 
         }
 
+        /// <summary>
+        /// Registers a new user
+        /// </summary>
+        /// <param name="inputRegisterUserDto"></param>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
         [HttpPost]
         [AllowAnonymous]
         public async Task<IActionResult> Register([FromBody] InputRegisterUserDto inputRegisterUserDto, CancellationToken cancellationToken)
@@ -62,6 +77,11 @@ namespace Auth.Web.Core.Controllers.V1
             return Ok(registerResult);
         }
 
+        /// <summary>
+        /// Revokes the current authentication session
+        /// </summary>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
         [HttpPost]
         [AllowAnonymous]
         public async Task<IActionResult> Logout(CancellationToken cancellationToken)
@@ -81,6 +101,11 @@ namespace Auth.Web.Core.Controllers.V1
             return NoContent();
         }
 
+        /// <summary>
+        /// Rotates the refresh token and creates a new authentication session
+        /// </summary>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
         [HttpPost]
         [AllowAnonymous]
         public async Task<IActionResult> Refresh(CancellationToken cancellationToken)
