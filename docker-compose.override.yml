@@ -9,7 +9,7 @@ services:
       - ExternalServices__AbuseIPDB__ApiKey=${ABUSEIPDB_API_KEY:?AbuseIPDB API key is required} 
       
     ports:
-      - "8080"
+      - "8080:8080"
   
   ipreport.angular.app:
     build:
