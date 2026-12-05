@@ -4,6 +4,9 @@ using SharedKernel.EntityFramework.Extensions.Persistences;
 
 namespace Auth.EntityFramework.EntityFramework
 {
+    /// <summary>
+    /// Database context file of the Authentication module
+    /// </summary>
     public sealed class AuthAppDbContext : DbContext
     {
         public AuthAppDbContext(DbContextOptions<AuthAppDbContext> options) : base(options)
