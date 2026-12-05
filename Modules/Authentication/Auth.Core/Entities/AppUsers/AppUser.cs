@@ -7,7 +7,7 @@ namespace Auth.Core.Entities
     /// <summary>
     ///  Database entity for IPR$AppUsers table entries
     /// </summary>
-    [Table("IPR$AppUsers")]
+    [Table("App$Users")]
     public partial class AppUser : EntityBase<long>
     {
         /// <summary>

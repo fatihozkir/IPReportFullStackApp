@@ -57,7 +57,7 @@ namespace Auth.EntityFramework.Migrations
                     b.HasIndex("Email")
                         .IsUnique();
 
-                    b.ToTable("IPR$AppUsers");
+                    b.ToTable("App$Users");
                 });
 #pragma warning restore 612, 618
         }
