@@ -30,4 +30,9 @@
     <Project Path="Modules/SharedKernel/SharedKernel.Security/SharedKernel.Security.csproj" Id="36546982-1bbf-44c5-8d88-74af7bd46a05" />
     <Project Path="Modules/SharedKernel/SharedKernel.Web.Core/SharedKernel.Web.Core.csproj" Id="3fc5d033-f21a-47da-b2c1-0d37004b0677" />
   </Folder>
+  <Folder Name="/unitTests/" />
+  <Folder Name="/unitTests/modules/" />
+  <Folder Name="/unitTests/modules/SharedKernel/">
+    <Project Path="UnitTests/SharedKernel.Security.Test/SharedKernel.Security.Test.csproj" Id="00fad75a-be79-4f1c-99a5-279e3a1b002b" />
+  </Folder>
 </Solution>
