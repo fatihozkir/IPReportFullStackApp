@@ -7,11 +7,12 @@ namespace SharedKernel.Security.Services.Passwords.Concretes
     /// The concrete class which implements the password hashing and verification operations
     /// </summary>
     /// <typeparam name="TUser"></typeparam>
-    internal sealed class PasswordSecurityService<TUser> : IPasswordSecurityService<TUser> where TUser : class
+    public sealed class PasswordSecurityService<TUser> : IPasswordSecurityService<TUser> where TUser : class
     {
         private readonly IPasswordHasher<TUser> _passwordHasher;
         public PasswordSecurityService(IPasswordHasher<TUser> passwordHasher)
         {
+            ArgumentNullException.ThrowIfNull(passwordHasher);
             _passwordHasher = passwordHasher;
         }
 
@@ -37,16 +38,16 @@ namespace SharedKernel.Security.Services.Passwords.Concretes
         public bool VerifyHashedPassword(TUser user, string hashedPassword, string plainPassword)
         {
             ValidateParameters(user, plainPassword);
-            if (string.IsNullOrWhiteSpace(hashedPassword)) throw new ArgumentNullException($"{nameof(hashedPassword)} cannot be null empty or whitespace!");
+            ArgumentException.ThrowIfNullOrWhiteSpace(hashedPassword);
 
             var result = _passwordHasher.VerifyHashedPassword(user, hashedPassword, plainPassword);
-            return result == PasswordVerificationResult.Success;
+            return result != PasswordVerificationResult.Failed;
         }
 
         private void ValidateParameters(TUser user, string password)
         {
-            if (user == null) throw new ArgumentNullException($"{nameof(user)} cannot be null!");
-            if (string.IsNullOrWhiteSpace(password)) throw new ArgumentException($"{nameof(password)} cannot be null empty or whitespace!");
+            ArgumentNullException.ThrowIfNull(user);
+            ArgumentException.ThrowIfNullOrWhiteSpace(password);
         }
     }
 }

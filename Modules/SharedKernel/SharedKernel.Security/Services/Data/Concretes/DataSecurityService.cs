@@ -9,7 +9,7 @@ namespace SharedKernel.Security.Services.Data.Concretes
     /// <summary>
     /// The concrete class which implements the data encryption and decryption operations
     /// </summary>
-    internal sealed class DataSecurityService : IDataSecurityService
+    public sealed class DataSecurityService : IDataSecurityService
     {
         private readonly byte[] _encryptionKey;
         private const int NONCE_SIZE_IN_BYTES = 12;
