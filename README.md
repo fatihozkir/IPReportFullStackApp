@@ -95,6 +95,18 @@ If an `.env` file does not exist, the script creates it and generates the requir
 | `Microsoft.Extensions.Identity.Core` | Secure password hashing and verification |
 | `Scalar.AspNetCore` | Interactive OpenAPI documentation |
 | `Angular Material` | Reusable and responsive UI components |
+| `xUnit` | Unit testing framework |
+| `Moq` | Mocking dependencies in unit tests |
+
+## Testing
+
+The `SharedKernel.Security.Test` project contains unit tests for the security services:
+
+- `DataSecurityService` encryption, decryption, input validation, and AES-GCM integrity checks
+- `PasswordSecurityService` password hashing, input validation, and password verification results
+
+Run the security unit tests from the repository root:
+
 
 ## References
 
