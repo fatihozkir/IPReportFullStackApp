@@ -1,5 +1,9 @@
 ﻿namespace SharedKernel.Application.DTOs.Paginations.Outputs
 {
+    /// <summary>
+    /// Output data transfer object which contains a paginated list and its pagination information.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
     public sealed record OutputPaginatedResultDto<T>
     {
         public required List<T> Items { get; init; }

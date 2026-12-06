@@ -12,11 +12,19 @@ using SharedKernel.Security.Services.Passwords.Concretes;
 
 namespace SharedKernel.Security.Extensions
 {
+    /// <summary>
+    /// IServiceCollection extension which registers the shared security services and options
+    /// </summary>
     public static class SharedKernelSecurityServiceCollectionExtensions
     {
         private const int KEY_SIZE_IN_BYTES = 32;
         extension(IServiceCollection services)
         {
+            /// <summary>
+            /// Adds the token, password and data security dependencies to the service collection
+            /// </summary>
+            /// <param name="configuration"></param>
+            /// <returns>The configured service collection.</returns>
             public IServiceCollection AddSharedKernelSecurityConfigurations(IConfiguration configuration)
             {
                 services.AddJwtSecurityConfig(configuration);

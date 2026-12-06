@@ -1,5 +1,10 @@
 ﻿namespace SharedKernel.Application.Managers.Abstracts
 {
+    /// <summary>
+    /// The contract which defines the generic application level operations for querying and managing an entity type
+    /// </summary>
+    /// <typeparam name="TEntity"></typeparam>
+    /// <typeparam name="TKey"></typeparam>
     public interface IManagerBase<TEntity, TKey> where TEntity : class where TKey : notnull
     {
         IQueryable<TEntity> GetQuery();

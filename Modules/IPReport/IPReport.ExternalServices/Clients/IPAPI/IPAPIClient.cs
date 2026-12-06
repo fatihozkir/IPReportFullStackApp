@@ -12,6 +12,9 @@ using System.Text.Json;
 
 namespace IPReport.ExternalServices.Clients.IPAPI
 {
+    /// <summary>
+    /// The external service client which uses HttpClient to retrieve IP geolocation and network data from the IP-API service.
+    /// </summary>
     internal sealed class IPAPIClient : IIPAPIClient
     {
         private const string GENERIC_FAIL_MESSAGE = "IP API request failed";
@@ -28,6 +31,14 @@ namespace IPReport.ExternalServices.Clients.IPAPI
             _geoLocationQueryFields = string.Join(",", QueryFields);
 
         }
+        /// <summary>
+        /// Sends an HTTP request to IP-API for the provided IP address.
+        /// </summary>
+        /// <param name="ipAddress"></param>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
+        /// <exception cref="ArgumentException"></exception>
+        /// <exception cref="ExternalServiceException"></exception>
         public async Task<OutputIPGeolocationResultDto?> GetGeoLocationAsync(string ipAddress, CancellationToken cancellationToken)
         {
             if (!ValidationRules.IsValidIpAddress(ipAddress)) throw new ArgumentException($"{nameof(ipAddress)} parameter is not a valid IP Address");

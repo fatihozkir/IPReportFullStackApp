@@ -8,6 +8,9 @@ using SharedKernel.Application.Utils.Validations;
 
 namespace IPReport.ExternalServices.Extensions
 {
+    /// <summary>
+    /// IServiceCollection extension which registers the IP-API external service client and configuration
+    /// </summary>
     public static partial class IPReportExternalServiceExtension
     {
         extension(IServiceCollection services)

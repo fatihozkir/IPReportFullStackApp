@@ -9,6 +9,9 @@ using System.Text;
 
 namespace SharedKernel.Security.Services.Tokens.Concretes
 {
+    /// <summary>
+    /// The concrete class which implements the access and refresh token operations
+    /// </summary>
     internal sealed class TokenService : ITokenService
     {
         private readonly JwtSecurityOption _jwtOptions;
@@ -23,6 +26,12 @@ namespace SharedKernel.Security.Services.Tokens.Concretes
             _refreshTokenOptions = refreshTokenOptions.Value;
         }
 
+        /// <summary>
+        /// Generates an access token by the provided subject and email address.
+        /// </summary>
+        /// <param name="subject"></param>
+        /// <param name="email"></param>
+        /// <returns></returns>
         public AccessTokenResult GenerateAccessToken(string subject, string email)
         {
             ArgumentException.ThrowIfNullOrWhiteSpace(subject);
@@ -63,6 +72,10 @@ namespace SharedKernel.Security.Services.Tokens.Concretes
             return new AccessTokenResult(token, expiresAtUtc);
         }
 
+        /// <summary>
+        /// Generates a refresh token.
+        /// </summary>
+        /// <returns></returns>
         public RefreshTokenResult GenerateRefreshToken()
         {
             var randomBytes = RandomNumberGenerator.GetBytes(32);
@@ -75,6 +88,11 @@ namespace SharedKernel.Security.Services.Tokens.Concretes
             return new RefreshTokenResult(token, tokenHash, expiresAtUtc);
         }
 
+        /// <summary>
+        /// Hashes the provided refresh token.
+        /// </summary>
+        /// <param name="refreshToken"></param>
+        /// <returns></returns>
         public string HashRefreshToken(string refreshToken)
         {
             ArgumentException.ThrowIfNullOrWhiteSpace(refreshToken);
