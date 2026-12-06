@@ -3,7 +3,7 @@
     /// <summary>
     /// Configuration options required by the data encryption service
     /// </summary>
-    internal sealed class DataSecurityOption
+    public sealed class DataSecurityOption
     {
         public const string SectionName = "Security:DataEncryption";
         public required string KeyBase64 { get; init; }
