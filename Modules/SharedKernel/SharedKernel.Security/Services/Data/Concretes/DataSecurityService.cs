@@ -6,6 +6,9 @@ using System.Text;
 
 namespace SharedKernel.Security.Services.Data.Concretes
 {
+    /// <summary>
+    /// The concrete class which implements the data encryption and decryption operations
+    /// </summary>
     internal sealed class DataSecurityService : IDataSecurityService
     {
         private readonly byte[] _encryptionKey;
@@ -21,6 +24,13 @@ namespace SharedKernel.Security.Services.Data.Concretes
             if (_encryptionKey.Length != 32) throw new InvalidOperationException($"{nameof(dataSecurityOptions.Value.KeyBase64)} is not a valid 32 byte key");
         }
 
+        /// <summary>
+        /// Encrypts the provided plain text and associated data.
+        /// </summary>
+        /// <param name="plainText"></param>
+        /// <param name="associatedData"></param>
+        /// <returns></returns>
+        /// <exception cref="ArgumentException"></exception>
         public string Encrypt(string plainText, string associatedData)
         {
             ArgumentException.ThrowIfNullOrWhiteSpace(plainText);
@@ -39,6 +49,15 @@ namespace SharedKernel.Security.Services.Data.Concretes
             return payload;
         }
 
+        /// <summary>
+        /// Decrypts the provided encrypted payload and associated data.
+        /// </summary>
+        /// <param name="encryptedPayload"></param>
+        /// <param name="associatedData"></param>
+        /// <returns></returns>
+        /// <exception cref="ArgumentException"></exception>
+        /// <exception cref="NotSupportedException"></exception>
+        /// <exception cref="FormatException"></exception>
         public string Decrypt(string encryptedPayload, string associatedData)
         {
             ArgumentException.ThrowIfNullOrWhiteSpace(encryptedPayload);

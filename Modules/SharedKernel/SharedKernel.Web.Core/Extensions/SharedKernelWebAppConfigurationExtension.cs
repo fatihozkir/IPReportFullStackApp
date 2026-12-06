@@ -5,10 +5,17 @@ using Scalar.AspNetCore;
 
 namespace SharedKernel.Web.Core.Extensions
 {
+    /// <summary>
+    /// WebApplication extension which configures the shared web API middleware and development documentation
+    /// </summary>
     public static class SharedKernelWebAppConfigurationExtension
     {
         extension(WebApplication app)
         {
+            /// <summary>
+            /// Configures global exception handling and the development OpenAPI endpoints
+            /// </summary>
+            /// <returns>The configured web application.</returns>
             public WebApplication SharedKernelConfigureWebAPI()
             {
                 app.UseExceptionHandler();

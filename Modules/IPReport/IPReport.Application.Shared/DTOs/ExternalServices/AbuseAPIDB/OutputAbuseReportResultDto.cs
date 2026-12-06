@@ -1,5 +1,8 @@
 ﻿namespace IPReport.Application.Shared.DTOs.ExternalServices.AbuseAPIDB
 {
+    /// <summary>
+    /// Output data transfer object which contains the IP abuse  data retrieved from the AbuseIPDB external service.
+    /// </summary>
     public partial record OutputAbuseReportResultDto
     {
         public string? IPAddress { get; init; }

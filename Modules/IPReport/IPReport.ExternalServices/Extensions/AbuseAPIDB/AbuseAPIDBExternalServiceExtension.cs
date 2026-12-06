@@ -9,6 +9,9 @@ using System.Net.Http.Headers;
 
 namespace IPReport.ExternalServices.Extensions
 {
+    /// <summary>
+    /// IServiceCollection extension which registers the AbuseIPDB external service client and configuration
+    /// </summary>
     public static partial class IPReportExternalServiceExtension
     {
         extension(IServiceCollection services)

@@ -2,6 +2,9 @@
 
 namespace IPReport.ExternalServices.Exceptions
 {
+    /// <summary>
+    /// The exception which represents an error returned by an external service
+    /// </summary>
     public class ExternalServiceException : Exception
     {
         public string? ServiceName { get; }

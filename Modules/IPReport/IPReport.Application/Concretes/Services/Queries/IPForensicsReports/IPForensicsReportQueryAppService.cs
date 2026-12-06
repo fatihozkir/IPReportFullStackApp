@@ -11,6 +11,9 @@ using System.Text.Json;
 
 namespace IPReport.Application.Concretes.Services.Queries.IPForensicsReports
 {
+    /// <summary>
+    /// The concrete class which implements the application level query orchestration for the IPForensicsReport type
+    /// </summary>
     public partial class IPForensicsReportQueryAppService : IIPForensicsReportQueryAppService
     {
         private readonly IIPForensicsReportManager _ipForensicsReportManager;
@@ -27,6 +30,13 @@ namespace IPReport.Application.Concretes.Services.Queries.IPForensicsReports
             _logger = logger;
         }
 
+        /// <summary>
+        /// Gets the IPForensicsReport by the provided IPForensicsReport id
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
+        /// <exception cref="ArgumentException"></exception>
         public async Task<OutputIPForensicsReportDto?> GetByIdAsync(long id, CancellationToken cancellationToken)
         {
             if (id <= 0) throw new ArgumentException($"{nameof(id)} cannot be lower than or equal to 0!");
@@ -53,6 +63,12 @@ namespace IPReport.Application.Concretes.Services.Queries.IPForensicsReports
             
         }
 
+        /// <summary>
+        /// Gets the paginated IPForensicsReport list by the provided pagination input
+        /// </summary>
+        /// <param name="inputPaginationRequestDto"></param>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
         public async Task<OutputPaginatedResultDto<OutputIPForensicsReportDto>> GetPaginatedReportsAsync(InputPaginationRequestDto inputPaginationRequestDto, CancellationToken cancellationToken = default)
         {
             var reports = await _ipForensicsReportManager.GetPaginatedListAsync(inputPaginationRequestDto, cancellationToken);

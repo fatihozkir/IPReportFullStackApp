@@ -11,6 +11,9 @@ using SharedKernel.Security.Services.Tokens.Abstracts;
 
 namespace Auth.Application.Concretes.Services.Commands
 {
+    /// <summary>
+    /// The concrete class which implements the application level command orchestration for the AppUser type
+    /// </summary>
     public partial class AppUserCommandAppService : IAppUserCommandAppService
     {
         private readonly IAppUserManager _appUserManager;
@@ -24,7 +27,15 @@ namespace Auth.Application.Concretes.Services.Commands
             _tokenService = tokenService;
         }
 
-        public async Task<OutputAuthorizedUserDto> CreateAuthenticationSessionAsync(long userId, CancellationToken cancellationToken)
+        /// <summary>
+        /// Creates authentication session for the given userId
+        /// </summary>
+        /// <param name="userId"></param>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
+        /// <exception cref="ArgumentOutOfRangeException"></exception>
+        /// <exception cref="InvalidOperationException"></exception>
+        public async Task<OutputAuthorizedAppUserDto> CreateAuthenticationSessionAsync(long userId, CancellationToken cancellationToken)
         {
             if (userId <= 0) throw new ArgumentOutOfRangeException($"{nameof(userId)} could not be lower than or equal to 0!");
 
@@ -35,7 +46,14 @@ namespace Auth.Application.Concretes.Services.Commands
             return await GenerateAndSaveSessionAsync(user, cancellationToken);
         }
 
-        public async Task<OutputAuthorizedUserDto?> RefreshAuthenticationSessionAsync(string refreshToken, CancellationToken cancellationToken)
+
+        /// <summary>
+        /// Refreshes the authentication session of the user who has the provided refreshToken
+        /// </summary>
+        /// <param name="refreshToken"></param>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
+        public async Task<OutputAuthorizedAppUserDto?> RefreshAuthenticationSessionAsync(string refreshToken, CancellationToken cancellationToken)
         {
             ArgumentException.ThrowIfNullOrWhiteSpace(refreshToken);
 
@@ -48,7 +66,16 @@ namespace Auth.Application.Concretes.Services.Commands
             return result;
         }
 
-        public async Task<OutputUserDto> Register(InputRegisterUserDto inputRegisterUserDto, CancellationToken cancellationToken)
+        /// <summary>
+        /// Creates a new AppUser by the given input payload
+        /// </summary>
+        /// <param name="inputRegisterUserDto"></param>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
+        /// <exception cref="ArgumentException"></exception>
+        /// <exception cref="UserAlreadyRegisteredException"></exception>
+        /// <exception cref="InvalidOperationException"></exception>
+        public async Task<OutputAppUserDto> Register(InputRegisterUserDto inputRegisterUserDto, CancellationToken cancellationToken)
         {
             var email = inputRegisterUserDto.Email.Trim();
             var firstName = inputRegisterUserDto.FirstName.TrimStart().TrimEnd();
@@ -78,11 +105,17 @@ namespace Auth.Application.Concretes.Services.Commands
             var savedUser = await _appUserManager.InsertAsync(appUser, cancellationToken);
             if (savedUser == null) throw new InvalidOperationException("User could not be saved. Please get in touch with the system admin");
 
-            var outputResult = new OutputUserDto(savedUser.Id, savedUser.FirstName, savedUser.LastName, savedUser.Email);
+            var outputResult = new OutputAppUserDto(savedUser.Id, savedUser.FirstName, savedUser.LastName, savedUser.Email);
             return outputResult;
 
         }
 
+        /// <summary>
+        /// Revokes the authentication session of the user who has the provided refreshToken
+        /// </summary>
+        /// <param name="refreshToken"></param>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
         public async Task RevokeAuthenticationSessionAsync(string? refreshToken, CancellationToken cancellationToken)
         {
             if (string.IsNullOrWhiteSpace(refreshToken)) return;
@@ -98,7 +131,13 @@ namespace Auth.Application.Concretes.Services.Commands
             await _appUserManager.UpdateAsync(user, cancellationToken);
         }
 
-        private async Task<OutputAuthorizedUserDto> GenerateAndSaveSessionAsync(AppUser user, CancellationToken cancellationToken)
+        /// <summary>
+        /// Helper method which generates and saves the session of the given AppUser.
+        /// </summary>
+        /// <param name="user"></param>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
+        private async Task<OutputAuthorizedAppUserDto> GenerateAndSaveSessionAsync(AppUser user, CancellationToken cancellationToken)
         {
             var accessToken = _tokenService.GenerateAccessToken(user.Id.ToString(), user.Email);
 
@@ -109,9 +148,9 @@ namespace Auth.Application.Concretes.Services.Commands
 
             await _appUserManager.UpdateAsync(user, cancellationToken);
 
-            var outputUser = new OutputUserDto(user.Id, user.FirstName, user.LastName, user.Email);
+            var outputUser = new OutputAppUserDto(user.Id, user.FirstName, user.LastName, user.Email);
 
-            return new OutputAuthorizedUserDto(outputUser, accessToken.Token, accessToken.ExpiresAtUtc, refreshToken.Token, refreshToken.ExpiresAtUtc);
+            return new OutputAuthorizedAppUserDto(outputUser, accessToken.Token, accessToken.ExpiresAtUtc, refreshToken.Token, refreshToken.ExpiresAtUtc);
         }
     }
 }

@@ -11,10 +11,19 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace IPReport.Web.Core.Extensions
 {
+    /// <summary>
+    /// IServiceCollection extension which registers the IPReport module dependencies
+    /// </summary>
     public static class IPReportWebCoreConfigurationExtension
     {
         extension(IServiceCollection services)
         {
+            /// <summary>
+            /// Adds the IPReport database, repository, application service, external service and controller dependencies
+            /// </summary>
+            /// <param name="configuration"></param>
+            /// <param name="connectionString"></param>
+            /// <returns>The configured service collection.</returns>
             public IServiceCollection AddIPReportModuleDependencies(IConfiguration configuration, string connectionString)
             {
                 services.AddIPReportDbConfig(connectionString);

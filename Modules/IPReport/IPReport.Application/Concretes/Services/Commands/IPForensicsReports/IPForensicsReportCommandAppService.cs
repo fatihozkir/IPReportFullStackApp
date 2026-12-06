@@ -10,6 +10,9 @@ using System.Text.Json;
 
 namespace IPReport.Application.Concretes.Services.Commands.IPForensicsReports
 {
+    /// <summary>
+    /// The concrete class which implements the application level command orchestration for the IPForensicsReport type
+    /// </summary>
     public partial class IPForensicsReportCommandAppService : IIPForensicsReportCommandAppService
     {
         private readonly IIPForensicsReportManager _ipForensicsReportManager;
@@ -25,6 +28,15 @@ namespace IPReport.Application.Concretes.Services.Commands.IPForensicsReports
             _ipAPIClient = ipAPIClient;
         }
 
+        /// <summary>
+        /// Generates the IPForensicsReport by the provided input.
+        /// </summary>
+        /// <param name="inputGenerateIPForensicsReportDto"></param>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
+        /// <exception cref="ArgumentException"></exception>
+        /// <exception cref="ArgumentOutOfRangeException"></exception>
+        /// <exception cref="InvalidOperationException"></exception>
         public async Task<OutputIPForensicsReportDto?> GenerateReport(InputGenerateIPForensicsReportDto inputGenerateIPForensicsReportDto, CancellationToken cancellationToken)
         {
             ArgumentException.ThrowIfNullOrWhiteSpace(inputGenerateIPForensicsReportDto.IPAddress);

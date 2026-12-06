@@ -6,8 +6,18 @@ using SharedKernel.Application.Exceptions;
 
 namespace SharedKernel.Web.Core.ExceptionHandling;
 
+/// <summary>
+/// The global exception handler which converts application exceptions into ProblemDetails responses
+/// </summary>
 public sealed class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logger, IProblemDetailsService problemDetailsService) : IExceptionHandler
 {
+    /// <summary>
+    /// Handles the exception and writes the related HTTP error response
+    /// </summary>
+    /// <param name="httpContext"></param>
+    /// <param name="exception"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
     public async ValueTask<bool> TryHandleAsync(HttpContext httpContext, Exception exception, CancellationToken cancellationToken)
     {
         int statusCode;

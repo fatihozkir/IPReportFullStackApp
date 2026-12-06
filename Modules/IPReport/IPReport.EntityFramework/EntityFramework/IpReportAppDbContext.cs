@@ -5,6 +5,9 @@ using SharedKernel.EntityFramework.Extensions.Persistences;
 
 namespace IPReport.EntityFramework.EntityFramework
 {
+    /// <summary>
+    /// Database context file of the IPReport module which applies the current user ownership and query filtering
+    /// </summary>
     public sealed class IpReportAppDbContext : DbContext
     {
         private readonly ICurrentUser _currentUser;

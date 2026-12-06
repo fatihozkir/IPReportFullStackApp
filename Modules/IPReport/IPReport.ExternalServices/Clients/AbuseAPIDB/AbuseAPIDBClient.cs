@@ -9,6 +9,9 @@ using System.Text.Json;
 
 namespace IPReport.ExternalServices.Clients.AbuseAPIDB
 {
+    /// <summary>
+    /// The external service client which uses HttpClient to retrieve IP abuse data from the AbuseIPDB API.
+    /// </summary>
     public class AbuseAPIDBClient : IAbuseAPIDBClient
     {
         private readonly HttpClient _httpClient;
@@ -20,6 +23,16 @@ namespace IPReport.ExternalServices.Clients.AbuseAPIDB
             _logger = logger;
         }
 
+        /// <summary>
+        /// Sends an HTTP request to AbuseIPDB for the provided IP address and maximum age in days.
+        /// </summary>
+        /// <param name="ipAddress"></param>
+        /// <param name="maxAgeInDays"></param>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
+        /// <exception cref="ArgumentException"></exception>
+        /// <exception cref="ArgumentOutOfRangeException"></exception>
+        /// <exception cref="ExternalServiceException"></exception>
         public async Task<OutputAbuseReportResultDto?> GetAbuseReportAsync(string ipAddress, int maxAgeInDays, CancellationToken cancellationToken)
         {
             if (!ValidationRules.IsValidIpAddress(ipAddress)) throw new ArgumentException($"{nameof(ipAddress)} parameter is not a valid IP Address");

@@ -4,6 +4,11 @@ using SharedKernel.Core.Repositories.Abstracts;
 
 namespace SharedKernel.Application.Managers.Concretes
 {
+    /// <summary>
+    /// The abstract class which implements the generic application level operations for querying and managing an entity type
+    /// </summary>
+    /// <typeparam name="TEntity"></typeparam>
+    /// <typeparam name="TKey"></typeparam>
     public abstract class ManagerBase<TEntity, TKey> : IManagerBase<TEntity, TKey> where TEntity : EntityBase<TKey> where TKey : notnull
     {
         protected readonly IRepositoryBase<TEntity, TKey> _repositoryBase;

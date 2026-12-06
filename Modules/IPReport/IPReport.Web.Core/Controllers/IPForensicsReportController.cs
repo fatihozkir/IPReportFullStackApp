@@ -8,6 +8,9 @@ using SharedKernel.Application.DTOs.Paginations.Input;
 
 namespace IPReport.Web.Core.Controllers
 {
+    /// <summary>
+    /// API controller which exposes the IP forensics report endpoints
+    /// </summary>
     [ApiController]
     [ApiVersion(1.0)]
     [Route("api/v{version:apiVersion}/[controller]/[action]")]
@@ -22,6 +25,12 @@ namespace IPReport.Web.Core.Controllers
             _ipForensicsReportQueryAppService = ipForensicsReportQueryAppService;
         }
 
+        /// <summary>
+        /// Generates and saves an IP forensics report for the current user
+        /// </summary>
+        /// <param name="inputGenerateIPForensicsReportDto"></param>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
         [HttpPost]
         public async Task<IActionResult> GenerateReport(InputGenerateIPForensicsReportDto inputGenerateIPForensicsReportDto, CancellationToken cancellationToken)
         {
@@ -31,6 +40,12 @@ namespace IPReport.Web.Core.Controllers
             return Ok(result);
         }
 
+        /// <summary>
+        /// Gets the paginated reports of the current user
+        /// </summary>
+        /// <param name="inputPaginationRequestDto"></param>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
         [HttpGet]
         public async Task<IActionResult> GetPaginatedReports([FromQuery] InputPaginationRequestDto inputPaginationRequestDto, CancellationToken cancellationToken = default)
         {
@@ -38,6 +53,12 @@ namespace IPReport.Web.Core.Controllers
             return Ok(result);
         }
 
+        /// <summary>
+        /// Gets a report of the current user by its identifier
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
         [HttpGet("{id:long}")]
         public async Task<IActionResult> GetReportById(long id, CancellationToken cancellationToken)
         {

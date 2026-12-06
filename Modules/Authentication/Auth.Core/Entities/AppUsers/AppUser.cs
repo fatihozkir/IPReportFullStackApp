@@ -5,7 +5,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace Auth.Core.Entities
 {
     /// <summary>
-    ///  Database entity for IPR$AppUsers table entries
+    ///  Database entity for App$Users table entries
     /// </summary>
     [Table("App$Users")]
     public partial class AppUser : EntityBase<long>
@@ -40,7 +40,7 @@ namespace Auth.Core.Entities
         public string PasswordHash { get; set; }
 
         /// <summary>
-        /// Stores the refresh token data
+        /// Stores the refresh token hash data
         /// </summary>
         [MaxLength(64)]
         public string? RefreshTokenHash { get; set; }

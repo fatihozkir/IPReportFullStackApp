@@ -1,5 +1,8 @@
 ﻿namespace IPReport.ExternalServices.Responses.IPAPI
 {
+    /// <summary>
+    /// Response model used to deserialize the geolocation data returned by the IP-API external service
+    /// </summary>
     internal sealed record IPGeoLocationResult
     {
         public string? Status { get; init; }

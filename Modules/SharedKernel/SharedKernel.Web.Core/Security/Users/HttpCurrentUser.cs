@@ -6,6 +6,9 @@ using System.Security.Claims;
 
 namespace SharedKernel.Web.Core.Security.Users
 {
+    /// <summary>
+    /// The concrete class which provides the current authenticated user information from the HTTP context
+    /// </summary>
     internal sealed class HttpCurrentUser : ICurrentUser
     {
         private readonly IHttpContextAccessor _httpContextAccessor;
@@ -30,7 +33,7 @@ namespace SharedKernel.Web.Core.Security.Users
 
                 var subject = _httpContextAccessor.HttpContext!.User.FindFirstValue(JwtRegisteredClaimNames.Sub);
 
-                var isValidUserId = long.TryParse(subject, NumberStyles.None, CultureInfo.InvariantCulture, out var userId);
+                var isValidUserId = long.TryParse(subject, out var userId);
 
                 if (!isValidUserId || userId <= 0)
                 {

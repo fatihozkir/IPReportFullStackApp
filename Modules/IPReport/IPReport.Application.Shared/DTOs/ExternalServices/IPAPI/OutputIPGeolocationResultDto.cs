@@ -1,5 +1,8 @@
 ﻿namespace IPReport.Application.Shared.DTOs.ExternalServices.IPAPI
 {
+    /// <summary>
+    /// Output data transfer object which contains the IP geolocation and network data retrieved from the IP-API external service.
+    /// </summary>
     public partial record OutputIPGeolocationResultDto
     {
         public string? Continent { get; init; }

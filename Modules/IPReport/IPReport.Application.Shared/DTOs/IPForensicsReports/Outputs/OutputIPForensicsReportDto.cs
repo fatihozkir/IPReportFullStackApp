@@ -1,5 +1,8 @@
 ﻿namespace IPReport.Application.Shared.DTOs.IPForensicsReports.Outputs
 {
+    /// <summary>
+    /// Output data transfer object which contains the combined IPForensicsReport data returned from the application layer.
+    /// </summary>
     public sealed record OutputIPForensicsReportDto
     {
         public long Id { get; set; }

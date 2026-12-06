@@ -19,10 +19,18 @@ using System.Text;
 
 namespace SharedKernel.Web.Core.Extensions
 {
+    /// <summary>
+    /// IServiceCollection extension which registers the shared web API dependencies
+    /// </summary>
     public static partial class SharedKernelServiceCollectionExtension
     {
         extension(IServiceCollection services)
         {
+            /// <summary>
+            /// Adds exception handling, validation, API versioning, authentication and current user dependencies
+            /// </summary>
+            /// <param name="configuration"></param>
+            /// <returns>The configured service collection.</returns>
             public IServiceCollection AddSharedKernelWebCoreConfigurations(IConfiguration configuration)
             {
                 services.AddProblemDetails();

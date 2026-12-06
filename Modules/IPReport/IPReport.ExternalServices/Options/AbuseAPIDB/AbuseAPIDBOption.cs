@@ -1,5 +1,8 @@
 ﻿namespace IPReport.ExternalServices.Options.AbuseAPIDB
 {
+    /// <summary>
+    /// Configuration options required by the AbuseIPDB external service client
+    /// </summary>
     internal sealed class AbuseAPIDBOption
     {
         public const string SectionName = "ExternalServices:AbuseIPDB";
